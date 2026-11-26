@@ -1,0 +1,31 @@
+# Dependencias de npm (vendor/ ya contiene lo que usa la presentación)
+node_modules/
+
+# Archivos intermedios de manim (los videos finales están en media/*.mp4)
+media/Tex/
+media/videos/
+media/images/
+media/texts/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# LaTeX auxiliares (el PDF de la guía se conserva)
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Capturas de prueba
+diap*.png
+
+# Sistema y editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

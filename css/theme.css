@@ -1,0 +1,87 @@
+/* Tema de la presentación: fondo oscuro, colores de señal coherentes con las figuras y la demo. */
+:root {
+  --bg: #0d0d10;
+  --fg: #f3efee;
+  --muted: #9a9aa6;
+  --dtft: #f3efee;   /* DTFT continua */
+  --dft: #d6455f;    /* muestras X[k] */
+  --accent: #d6455f; /* guinda vivo: resaltados y títulos */
+  --deep: #7a1830;   /* guinda profundo: bordes y énfasis */
+  --card: #18181e;
+  --grid: #2e2e38;
+  /* Variables del tema black de reveal: el fondo #191919 y la letra de 42 px desbordaban */
+  --r-background-color: #0d0d10;
+  --r-main-font-size: 36px;
+}
+
+.reveal {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg);
+}
+.reveal .slides { text-align: left; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; color: var(--fg); font-weight: 600; }
+.reveal h1 { font-size: 2.6em; line-height: 1.1; }
+.reveal h2 { font-size: 1.6em; margin-bottom: 0.6em; }
+.reveal h3 { font-size: 1.1em; color: var(--accent); margin-bottom: 0.3em; }
+.reveal strong { color: var(--accent); font-weight: 600; }
+.reveal em { color: var(--dtft); font-style: normal; }
+.reveal code { font-family: Consolas, monospace; color: var(--dtft); background: transparent; }
+.reveal ul, .reveal ol { font-size: 0.92em; }
+.reveal li { margin-bottom: 0.3em; }
+.reveal ul.dense { font-size: 0.72em; } /* listas largas junto a una figura */
+
+body { background: var(--bg); }
+
+/* Portada */
+.kicker { color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6em; margin-bottom: 0.5em; }
+.sub { color: var(--muted); font-size: 0.8em; }
+
+/* Fórmulas */
+.formula {
+  background: var(--card);
+  border-left: 4px solid var(--deep);
+  padding: 0.5em 0.9em;
+  margin: 0.6em 0;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+.formula.small { font-size: 0.8em; }
+.katex-display { margin: 0.2em 0; }
+.lead { font-size: 1.05em; color: var(--fg); }
+
+/* Columnas y tarjetas */
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2em; align-items: center; }
+.two-col > * { min-width: 0; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.card { background: var(--card); padding: 0.8em 1em; border-radius: 6px; }
+
+/* Figuras y videos */
+figure { margin: 0; }
+figure img { display: block; max-width: 100%; max-height: 380px; height: auto; margin: 0 auto; background: var(--bg); }
+figcaption { overflow-wrap: anywhere; }
+figcaption, .caption { color: var(--muted); font-size: 0.7em; margin-top: 0.4em; }
+.reveal video { max-height: 500px; border-radius: 6px; background: #000; }
+
+/* Pasos y respaldo */
+.steps li { font-size: 1em; }
+.backup { margin-top: 1em; padding: 0.6em 0.9em; border: 1px dashed var(--grid); border-radius: 6px; color: var(--muted); font-size: 0.8em; }
+
+/* Tablas */
+.reveal table { font-size: 0.72em; border-collapse: collapse; width: 100%; }
+.reveal th, .reveal td { border-bottom: 1px solid var(--grid); padding: 0.35em 0.6em; text-align: left; vertical-align: top; }
+.reveal th { color: var(--accent); font-weight: 600; }
+
+/* Demo */
+.demo canvas { width: 100%; display: block; border-radius: 6px; background: var(--bg); }
+/* Clase propia: ".controls" está reservada por reveal.js para sus flechas de navegación */
+.demo-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25em; margin-top: 0.5em; font-size: 0.6em; position: relative; z-index: 1; }
+.demo-controls label { display: flex; align-items: center; gap: 0.5em; min-width: 0; }
+.demo-controls input[type=range] { flex: 1 1 0; min-width: 0; width: 100%; height: auto; cursor: pointer; }
+.demo-controls select { background: var(--card); color: var(--fg); border: 1px solid var(--grid); padding: 0.2em; }
+.demo-controls span { color: var(--accent); min-width: 8em; white-space: nowrap; }
+.readout { font-size: 0.6em; color: var(--fg); margin-top: 0.5em; line-height: 1.5; }
+
+/* Móvil / pantallas estrechas: una columna */
+@media (max-width: 760px) {
+  .two-col, .compare, .demo-controls { grid-template-columns: 1fr; }
+}

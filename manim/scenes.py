@@ -57,7 +57,7 @@ def _rejilla(ax, N, color):
 
 
 class SamplingGrid(Scene):
-    """Diap. 5-6: muestrear la DTFT en f_k = k fs / N; Δf = fs/N."""
+    """Diap. 6: muestrear la DTFT en f_k = k fs / N; Δf = fs/N."""
 
     def construct(self):
         ax, labels = _ejes()
@@ -85,7 +85,7 @@ class SamplingGrid(Scene):
 
 
 class TemporalAliasing(Scene):
-    """Diap. 10-11: muestrear X(f) con N < L replica x[n] y las réplicas se solapan."""
+    """Diap. 11: muestrear X(f) con N < L replica x[n] y las réplicas se solapan."""
 
     def construct(self):
         n = np.arange(L)
@@ -133,7 +133,7 @@ class TemporalAliasing(Scene):
 
 
 class ZeroPadding(Scene):
-    """Diap. 21: L fijo; N = L, 2L, 4L, 16L. La curva DTFT no cambia."""
+    """Diap. 22: L fijo; N = L, 2L, 4L, 16L. La curva DTFT no cambia."""
 
     def construct(self):
         ax, labels = _ejes(x_max=700, x_ticks=(0, 250, 500, 700))

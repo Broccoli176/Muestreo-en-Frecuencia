@@ -126,7 +126,7 @@
     var resuelto = valle < 0.71;   // hay valle a más de -3 dB en el punto medio
     readout.innerHTML =
       "Δf de rejilla = f<sub>s</sub>/N = " + (FS / N).toFixed(2) + " Hz" +
-      " &nbsp;·&nbsp; resolución ≈ " + (tipo === "hann" ? "2" : "1") + "·f<sub>s</sub>/L = " + umbral.toFixed(1) + " Hz" +
+      " &nbsp;·&nbsp; resolución ≈ " + (tipo === "hann" ? "2·" : "") + "f<sub>s</sub>/L = " + umbral.toFixed(1) + " Hz" +
       " &nbsp;·&nbsp; Δ = " + (f2 - f1).toFixed(0) + " Hz: <strong>" +
       (resuelto ? "resueltos (hay valle)" : "no resueltos (se funden)") + "</strong>";
   }

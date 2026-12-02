@@ -29,7 +29,7 @@
       <li class="fragment">Muestrear la DTFT en frecuencia: <code>f<sub>k</sub> = k·f<sub>s</sub>/N</code></li>
       <li class="fragment">Entender la dualidad: muestrear en <em>f</em> implica periodicidad en <em>n</em></li>
       <li class="fragment">Distinguir <strong>espaciado de rejilla</strong> de <strong>resolución espectral</strong></li>
-      <li class="fragment">Reconocer la <strong>fuga espectral</strong> y los artefactos de la rejilla</li>
+      <li class="fragment">Reconocer los <strong>artefactos de la rejilla</strong>: el tono en un bin y el <em>scalloping</em></li>
       <li class="fragment">Explicar qué hace (y qué no hace) el <strong>zero-padding</strong></li>
     </ol>
     <aside class="notes">Anunciar los cinco objetivos. El punto clave del tema es la distinción entre espaciado y resolución.</aside>
@@ -56,7 +56,7 @@
       <li class="fragment">¿Puedo ver más detalle espectral sin medir más datos?</li>
       <li class="fragment">¿Qué parte de lo que veo es real y qué parte es artefacto de la rejilla?</li>
     </ul>
-    <aside class="notes">Dejar las preguntas abiertas. La primera se responde en la diapositiva 10 (N ≥ L) y se ilustra en la 12, la segunda en las diapositivas 14 a 24 y la tercera en la 17 (fuga y tono en un bin).</aside>
+    <aside class="notes">Dejar las preguntas abiertas. La primera se responde en la diapositiva 10 (N ≥ L) y se ilustra en la 12 y la 13, la segunda en las diapositivas 15 a 26 y la tercera en la 18 (tono en un bin).</aside>
   </section>
 
   <!-- 5. Definición muestreo DTFT -->
@@ -73,7 +73,7 @@
         <figcaption>DTFT continua (blanco) y sus muestras \(X[k]\) (guinda), \(N=L=32\), \(f_s=1000\,\text{Hz}\)</figcaption>
       </figure>
     </div>
-    <aside class="notes">Mostrar que los X[k] son simplemente la DTFT evaluada en una rejilla de paso fs/N. La figura llega hasta fs: los picos en 650 y 700 Hz son la imagen de 300 y 350 Hz (frecuencias negativas, diapositiva 7).</aside>
+    <aside class="notes">Mostrar que los X[k] son simplemente la DTFT evaluada en una rejilla de paso fs/N. La figura llega hasta fs: los picos en 650 y 700 Hz son la imagen de 350 y 300 Hz (frecuencias negativas, diapositiva 7).</aside>
   </section>
 
   <!-- 6. Video manim A -->
@@ -138,7 +138,7 @@
         Ejemplo con \(L = 5\), \(N = 4\): \(x_4[0] = x[0] + x[4]\); las demás muestras no cambian.</li>
     </ul>
     <p class="fragment lead">Respuesta a la pregunta 1: bastan \(N \ge L\) muestras de \(X(f)\) para no perder información.</p>
-    <aside class="notes">Esta condición es la base del zero-padding: añadir ceros nunca introduce aliasing temporal. Con N ≥ L muestras se recupera x[n] y, con la interpolación de la diapositiva 20, toda la curva X(f). El ejemplo de la diapositiva 12 hace este cálculo con L = 5.</aside>
+    <aside class="notes">Esta condición es la base del zero-padding: añadir ceros nunca introduce aliasing temporal. Con N ≥ L muestras se recupera x[n] y, con la interpolación de la diapositiva 21, toda la curva X(f). El ejemplo de las diapositivas 12 y 13 hace este cálculo con L = 5.</aside>
   </section>
 
   <!-- 11. Video manim B -->
@@ -149,27 +149,41 @@
     <aside class="notes">Reproducir la animación. Enfatizar que el error aparece en el tiempo, no en la frecuencia.</aside>
   </section>
 
-  <!-- 12. Ejemplo 1: muestrear la DTFT de una secuencia corta -->
+  <!-- 12. Ejemplo 1: la señal y su DTFT -->
   <section>
-    <h2>Ejemplo: muestrear la DTFT de \(x = \{1, 2, 3, 2, 1\}\)</h2>
-    <div class="formula small">\[ X(f) = e^{-j4\pi f/f_s}\,\big[\,1 + 2\cos(2\pi f/f_s)\,\big]^2, \qquad L = 5 \]</div>
-    <table>
-      <thead><tr><th>\(N\)</th><th>\(x_N[n] = \text{IDFT}_N\{X(k f_s/N)\}\)</th><th>Resultado</th></tr></thead>
-      <tbody>
-        <tr class="fragment"><td>\(8\)</td><td>\(\{1, 2, 3, 2, 1, 0, 0, 0\}\)</td><td>\(x[n]\) seguida de tres ceros: es el zero-padding</td></tr>
-        <tr class="fragment"><td>\(5 = L\)</td><td>\(\{1, 2, 3, 2, 1\}\)</td><td>\(x[n]\) exacta</td></tr>
-        <tr class="fragment"><td>\(4\)</td><td>\(\{\mathbf{2}, 2, 3, 2\}\)</td><td>\(x_4[0] = x[0] + x[4]\): aliasing temporal</td></tr>
-        <tr class="fragment"><td>\(3\)</td><td>\(\{\mathbf{3}, \mathbf{3}, 3\}\)</td><td>\(x[0] + x[3]\) y \(x[1] + x[4]\): queda una constante</td></tr>
-      </tbody>
-    </table>
-    <ul>
-      <li class="fragment">\(N = 4\): \(X[k] = \{9, -1, 1, -1\}\), las mismas muestras que da \(\{2, 2, 3, 2\}\): no se distinguen</li>
-      <li class="fragment">\(N = 3\): \(X[k] = \{9, 0, 0\}\): la rejilla cae en los ceros de \(X(f)\), en \(f_s/3\) y \(2f_s/3\)</li>
-    </ul>
-    <aside class="notes">Se puede hacer a mano: x = {1,1,1} * {1,1,1}, por eso X(f) es un cuadrado y tiene ceros dobles en f = ±fs/3. X(0) = 1+2+3+2+1 = 9. Con N = 4, 2πf_k/fs = 0, π/2, π, 3π/2: el corchete al cuadrado vale 9, 1, 1, 1 y la fase e^(−j4πf/fs) vale 1, −1, 1, −1, así que X[k] = {9, −1, 1, −1}; su IDFT de 4 puntos es {2, 2, 3, 2}. Con N = 3 las dos muestras no nulas caen justo en los ceros: la IDFT es la constante 3. Con N ≥ 5 = L se recupera x (diapositiva 10). Los valores los imprime figs/make_figs.py.</aside>
+    <h2>Ejemplo 1: \(x = \{1, 2, 3, 2, 1\}\) y su DTFT</h2>
+    <div class="two-col">
+      <figure><img src="figs/ejemplo1_senal.svg" alt="Arriba, x[n] = 1, 2, 3, 2, 1. Abajo, |X(f)|: vale 9 en f = 0 y tiene ceros dobles en fs/3 y 2fs/3"></figure>
+      <div>
+        <ul>
+          <li class="fragment">\(x = \{1,1,1\} * \{1,1,1\}\): su DTFT es la de \(\{1,1,1\}\) <strong>al cuadrado</strong></li>
+        </ul>
+        <div class="formula small fragment">\[ X(f) = e^{-j4\pi f/f_s}\,\big[\,1 + 2\cos(2\pi f/f_s)\,\big]^2 \]</div>
+        <ul>
+          <li class="fragment">\(X(0) = 1+2+3+2+1 = 9\)</li>
+          <li class="fragment">Ceros dobles donde \(\cos = -\tfrac12\): en \(f_s/3\) y \(2f_s/3\)</li>
+        </ul>
+        <p class="fragment lead">¿Cuántas muestras de esta curva hacen falta para recuperar \(x\)?</p>
+      </div>
+    </div>
+    <aside class="notes">Presentar la señal y la curva antes de muestrearla. Que la convolución {1,1,1} * {1,1,1} da {1,2,3,2,1} se comprueba a mano; por eso X(f) es un cuadrado y sus ceros son dobles. X(0) es la suma de las muestras. Dejar la pregunta abierta: la siguiente diapositiva la responde con N = 8, 5, 4 y 3 (la teoría dice N ≥ L = 5, diapositiva 10).</aside>
   </section>
 
-  <!-- 13. Aplicación: convolución con la DFT -->
+  <!-- 13. Ejemplo 1 (cont.): muestrear con N = 8, 5, 4, 3 -->
+  <section>
+    <h2>Ejemplo 1: muestrear con \(N = 8, 5, 4, 3\)</h2>
+    <div class="grid4 big">
+      <figure class="fragment"><img src="figs/ejemplo1_N8.svg" alt="N = 8: ocho muestras de |X(f)|; la IDFT da 1, 2, 3, 2, 1 y tres ceros"></figure>
+      <figure class="fragment"><img src="figs/ejemplo1_N5.svg" alt="N = 5 = L: la IDFT da exactamente 1, 2, 3, 2, 1"></figure>
+      <figure class="fragment"><img src="figs/ejemplo1_N4.svg" alt="N = 4: la IDFT da 2, 2, 3, 2; la primera barra es x[0] + x[4]"></figure>
+      <figure class="fragment"><img src="figs/ejemplo1_N3.svg" alt="N = 3: dos muestras caen en los ceros de X(f); la IDFT da 3, 3, 3"></figure>
+    </div>
+    <p class="caption">Arriba: \(|X(f)|\) y sus \(N\) muestras. Abajo: la IDFT de \(N\) puntos; en <span class="acc">guinda</span>, lo que suman las réplicas.</p>
+    <p class="fragment lead small-lead">Con \(N = 4\), \(\{1,2,3,2,1\}\) y \(\{2,2,3,2\}\) dan las mismas \(X[k] = \{9, -1, 1, -1\}\): no se distinguen.</p>
+    <aside class="notes">Una columna por clic. N = 8: más muestras que L, la IDFT es x seguida de ceros (zero-padding). N = 5 = L: x exacta. N = 4: la barra de n = 0 vale 2 = x[0] + x[4] (la parte guinda es la réplica). N = 3: las muestras en fs/3 y 2fs/3 caen justo en los ceros dobles de X(f), X[k] = {9, 0, 0}, y la IDFT es la constante 3 (= x[0]+x[3], x[1]+x[4], x[2]). Se puede hacer a mano: x = {1,1,1} * {1,1,1}, por eso X(f) es un cuadrado. Con N = 4, 2πf_k/fs = 0, π/2, π, 3π/2: el corchete al cuadrado vale 9, 1, 1, 1 y la fase vale 1, −1, 1, −1, así que X[k] = {9, −1, 1, −1}. Con N ≥ 5 = L se recupera x (diapositiva 10). Figuras y valores de figs/make_figs.py.</aside>
+  </section>
+
+  <!-- 14. Aplicación: convolución con la DFT -->
   <section>
     <h2>Aplicación: convolución con la DFT</h2>
     <p>\(y = x * h\), con \(x\) de longitud \(L\) y \(h\) de longitud \(M\): \(y\) tiene longitud \(L + M - 1\).</p>
@@ -177,12 +191,12 @@
     <ul>
       <li class="fragment">Es una <strong>convolución circular</strong>: la misma periodización de la diapositiva 8, aplicada a \(y[n]\)</li>
       <li class="fragment">Sin aliasing temporal si \(N \ge L + M - 1\): rellenar \(x\) y \(h\) con ceros hasta \(N\)</li>
-      <li class="fragment">Ejemplo: \(L = M = 32 \Rightarrow N \ge 63\): se usa una FFT de \(N = 64\)</li>
+      <li class="fragment">Ejemplo: \(L = M = 32 \Rightarrow N \ge 63\); se suele tomar \(N = 64\)</li>
     </ul>
-    <aside class="notes">Y(f) = X(f)H(f), así que X[k]H[k] son muestras de Y(f) y su IDFT es y periodizada cada N. Con N = L = 32, las últimas 31 muestras de y se suman al principio. Es la base de los métodos overlap-add y overlap-save.</aside>
+    <aside class="notes">Y(f) = X(f)H(f), así que X[k]H[k] son muestras de Y(f) y su IDFT es y periodizada cada N. Con N = L = 32, las últimas 31 muestras de y se suman al principio. Cómo se calcula rápido (FFT) y sus aplicaciones son del tema 10.</aside>
   </section>
 
-  <!-- 14. Resolución espectral -->
+  <!-- 15. Resolución espectral -->
   <section>
     <h2>Espaciado de rejilla ≠ resolución</h2>
     <div class="compare">
@@ -201,67 +215,72 @@
     <aside class="notes">Esta es la diapositiva más importante del tema. Insistir: N es la densidad de muestreo, L es la información disponible. Notación: Δf es siempre el espaciado de la rejilla; la separación entre tonos es Δ = f2 − f1. Las dos diapositivas siguientes explican de dónde sale f_s/L.</aside>
   </section>
 
-  <!-- 15. Enventanado -->
-  <section>
-    <h2>Observar \(L\) muestras es enventanar</h2>
-    <p>De la señal completa \(x[n]\) solo vemos un tramo: \(x_L[n] = x[n]\,w[n]\), con \(w[n] = 1\) para \(0 \le n \le L-1\) y \(0\) fuera (ventana rectangular).</p>
-    <div class="formula">\[ X_L(f) = \frac{1}{f_s}\int_{-f_s/2}^{f_s/2} X(\nu)\,W(f-\nu)\,d\nu \]</div>
-    <ul>
-      <li class="fragment">Producto en el tiempo ⇒ convolución (periódica) en frecuencia</li>
-      <li class="fragment">Un tono \(\cos(2\pi f_1 n/f_s)\) da \(X_L(f) = \tfrac12\big[W(f-f_1) + W(f+f_1)\big]\): <strong>cada tono se convierte en una copia de \(W(f)\)</strong> centrada en su frecuencia</li>
-      <li class="fragment">La forma del espectro observado la fija la ventana (es decir, \(L\)), no \(N\)</li>
-    </ul>
-    <aside class="notes">Este es el paso que explica por qué la resolución depende de L: el espectro que vemos es el verdadero convolucionado con W(f). El zero-padding no cambia w[n], así que no cambia esta forma. Notación: solo en esta diapositiva x[n] es la señal completa (sin límite de duración) y X(f) su espectro ideal. En el resto, x[n] ya son las L muestras observadas y X(f) es la curva que vemos, es decir, x_L y X_L.</aside>
-  </section>
-
   <!-- 16. Ventana rectangular -->
   <section>
-    <h2>Ventana rectangular: de dónde sale \(f_s/L\)</h2>
-    <p>La DTFT de la ventana rectangular es un núcleo de Dirichlet:</p>
-    <div class="formula">\[ |W(f)| = |D_L(f)| = \left| \frac{\sin(\pi L f / f_s)}{\sin(\pi f / f_s)} \right| \]</div>
-    <ul>
-      <li class="fragment">Primeros nulos en \(f = \pm f_s/L\): lóbulo principal de ancho \(2 f_s/L\) (nulo a nulo)</li>
-      <li class="fragment">Lóbulos laterales: el primero, a \(\approx -13\,\text{dB}\) del principal</li>
-      <li class="fragment"><strong>Criterio de Rayleigh:</strong> dos tonos se separan cuando el pico de uno cae sobre el primer nulo del otro, es decir, \(\Delta \approx f_s/L\)</li>
-      <li class="fragment">Con \(f_s = 1000\,\text{Hz}\) y \(L = 32\): \(f_s/L = 31{,}25\,\text{Hz}\)</li>
-    </ul>
-    <p class="fragment caption">Regla aproximada: también influyen las amplitudes y la fase relativa de los tonos.</p>
-    <aside class="notes">El valor de f_s/L es el umbral aproximado de resolución para ventana rectangular. Con los dos cosenos en fase del ejemplo, el valle ya aparece con Δ ≈ 25 Hz; con otras fases puede hacer falta algo más de f_s/L.</aside>
+    <h2>Ver \(L\) muestras = ventana rectangular</h2>
+    <div class="two-col">
+      <figure><img src="figs/ventana_rect.svg" alt="Arriba, w[n] vale 1 en 32 muestras. Abajo, |W(f)|: lóbulo principal entre −fs/L y fs/L, de ancho 2fs/L = 62,5 Hz"></figure>
+      <div>
+        <p>Su DTFT es un núcleo de Dirichlet:</p>
+        <div class="formula small">\[ |W(f)| = \left| \frac{\sin(\pi L f / f_s)}{\sin(\pi f / f_s)} \right| \]</div>
+        <ul>
+          <li class="fragment">Cada tono se ve como una <strong>copia de \(W(f)\)</strong> centrada en él</li>
+          <li class="fragment">Nulos en \(\pm f_s/L\): lóbulo de ancho \(2 f_s/L\)</li>
+          <li class="fragment">Más \(L\) ⇒ lóbulo más estrecho. \(N\) no lo cambia</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">Este es el paso que explica por qué la resolución depende de L: cada tono aparece como una copia de W(f), y el zero-padding no cambia W(f). Señalar en la figura el lóbulo sombreado y sus dos nulos. No entrar en la convolución en frecuencia ni en los lóbulos laterales: son del tema 9 (fuga y ventanas).</aside>
   </section>
 
-  <!-- 17. Fuga espectral y tono en un bin -->
+  <!-- 17. Criterio de Rayleigh -->
   <section>
-    <h2>Fuga espectral y el tono que “cae en un bin”</h2>
+    <h2>Criterio de Rayleigh: de dónde sale \(f_s/L\)</h2>
+    <div class="two-col">
+      <figure><img src="figs/rayleigh.svg" alt="Dos lóbulos separados fs/L: el pico del tono de 331,25 Hz cae en el primer nulo del tono de 300 Hz"></figure>
+      <div>
+        <ul>
+          <li class="fragment">Dos tonos se separan cuando el pico de uno cae sobre el <strong>primer nulo</strong> del otro</li>
+          <li class="fragment">Eso pasa con \(\Delta \approx f_s/L\)</li>
+          <li class="fragment">\(f_s = 1000\,\text{Hz}\), \(L = 32\): \(f_s/L = 31{,}25\,\text{Hz}\)</li>
+        </ul>
+        <p class="fragment caption">Regla aproximada: influyen amplitudes y fases. Truncamiento y otras ventanas: tema 9.</p>
+      </div>
+    </div>
+    <aside class="notes">El valor f_s/L es el umbral aproximado para la ventana rectangular. Con los dos cosenos en fase del ejemplo, el valle ya aparece con Δ ≈ 25 Hz; con otras fases puede hacer falta algo más de f_s/L. La diapositiva 19 lo comprueba con 20 y 50 Hz.</aside>
+  </section>
+
+  <!-- 18. Tono en un bin y scalloping -->
+  <section>
+    <h2>El tono que “cae en un bin” y el <em>scalloping</em></h2>
     <div class="two-col">
       <figure>
-        <img src="figs/fuga_bin.svg" alt="Un tono con N = L = 32: en un bin la DFT muestra una sola raya; a medio bin muestra la fuga">
+        <img src="figs/fuga_bin.svg" alt="Un tono con N = L = 32: en un bin la DFT muestra una sola raya; a medio bin aparecen valores en todos los bins y el pico baja">
         <figcaption>Un tono, \(N = L = 32\), \(f_s = 1000\,\text{Hz}\). Curva: DTFT; puntos: DFT.</figcaption>
       </figure>
       <ul class="dense">
-        <li class="fragment"><strong>Fuga espectral:</strong> los lóbulos laterales de \(W(f)\) reparten la energía de un tono por todo el eje \(f\). Un tono fuerte puede tapar a uno débil.</li>
-        <li class="fragment"><strong>En un bin</strong> (\(f_0 = k f_s/N\) con \(N = L\)): las muestras caen en los nulos de \(D_L\) y la DFT muestra una sola raya. La fuga sigue ahí; la rejilla no la ve.</li>
-        <li class="fragment"><strong>A medio bin:</strong> la fuga aparece en todos los bins y el pico baja \(3{,}9\,\text{dB}\) (<em>scalloping</em>).</li>
+        <li class="fragment"><strong>En un bin</strong> (\(f_0 = k f_s/N\) con \(N = L\)): las muestras caen en los nulos de \(W(f)\) y la DFT muestra una sola raya.</li>
+        <li class="fragment"><strong>A medio bin:</strong> aparecen valores en todos los bins y el pico baja \(3{,}9\,\text{dB}\) (<em>scalloping</em>).</li>
+        <li class="fragment">Los valores fuera del pico vienen de los lóbulos laterales de \(W(f)\): es la <strong>fuga espectral</strong>, que desarrolla el tema 9.</li>
         <li class="fragment">Respuesta a la pregunta 3: lo real es \(X(f)\); lo que depende de la rejilla es dónde caen las muestras.</li>
       </ul>
     </div>
-    <aside class="notes">Al hacer zero-padding al tono de 250 Hz aparecen los lóbulos laterales: no son nuevos, siempre estuvieron en X(f). Los valores (una sola raya en [0, fs/2] y −3,9 dB a medio bin) salen de figs/make_figs.py.</aside>
+    <aside class="notes">Al hacer zero-padding al tono de 250 Hz aparecen los lóbulos laterales: no son nuevos, siempre estuvieron en X(f). Nombrar la fuga sin desarrollarla: la explica el grupo del tema 9. Los valores (una sola raya en [0, fs/2] y −3,9 dB a medio bin) salen de figs/make_figs.py.</aside>
   </section>
 
-  <!-- 18. Ejemplo numérico -->
+  <!-- 19. Ejemplo numérico -->
   <section>
     <h2>Ejemplo: dos tonos, \(L = 32\), \(f_s = 1000\,\text{Hz}\)</h2>
     <div class="formula small">\[ x[n] = \cos\!\left(2\pi \cdot 300\, \tfrac{n}{f_s}\right) + \cos\!\left(2\pi f_2\, \tfrac{n}{f_s}\right), \quad n = 0,\dots,31 \]</div>
-    <table>
-      <thead><tr><th>Separación \(\Delta = f_2 - 300\)</th><th>¿Vs. \(f_s/L = 31{,}25\,\text{Hz}\)?</th><th>\(|X|\) en el punto medio (normalizado al máximo)</th><th>Resultado</th></tr></thead>
-      <tbody>
-        <tr class="fragment"><td>\(\Delta = 20\,\text{Hz}\) (\(f_2 = 320\,\text{Hz}\))</td><td>menor</td><td>\(1{,}00\) (sin valle)</td><td>No resueltos</td></tr>
-        <tr class="fragment"><td>\(\Delta = 50\,\text{Hz}\) (\(f_2 = 350\,\text{Hz}\))</td><td>mayor</td><td>\(0{,}31\) (valle a \(-10\,\text{dB}\))</td><td>Resueltos</td></tr>
-      </tbody>
-    </table>
-    <aside class="notes">Los valores de la tabla salen de figs/make_figs.py: DTFT (FFT de 4096 puntos) evaluada en el punto medio entre los dos tonos y dividida por el máximo de |X(f)|. Con Δ = 20 Hz los dos lóbulos se funden en un solo pico centrado en el punto medio.</aside>
+    <div class="two-col">
+      <figure class="fragment"><img src="figs/dos_tonos_20.svg" alt="Δ = 20 Hz: los dos lóbulos se suman en un solo pico; en el punto medio |X| vale 1,00"></figure>
+      <figure class="fragment"><img src="figs/dos_tonos_50.svg" alt="Δ = 50 Hz: la suma tiene dos picos y un valle de 0,31 en el punto medio"></figure>
+    </div>
+    <p class="fragment lead small-lead">Cada tono aporta un lóbulo de ancho \(2f_s/L = 62{,}5\,\text{Hz}\) (discontinuo). Si están a menos de \(f_s/L\), la suma (continua) tiene <strong>un solo pico</strong>.</p>
+    <aside class="notes">Primero el caso de 20 Hz: las dos curvas discontinuas (cada tono solo) se solapan casi por completo y su suma es una sola joroba; en el punto medio (310 Hz) está en su máximo, 1,00. Luego 50 Hz: los lóbulos se apartan lo suficiente y la suma baja a 0,31 (−10 dB) en 325 Hz: hay valle, se resuelven. El umbral es f_s/L = 31,25 Hz. Valores de figs/make_figs.py: DTFT evaluada en el punto medio y dividida por el máximo de |X(f)|.</aside>
   </section>
 
-  <!-- 19. Zero-padding definición -->
+  <!-- 20. Zero-padding definición -->
   <section>
     <h2>Zero-padding</h2>
     <div class="formula">
@@ -276,18 +295,18 @@
     <aside class="notes">Subrayar: el zero-padding no es un cambio de la señal, es un cambio del muestreo de la DTFT. Es el mismo símbolo x_N[n] de las diapositivas 8 a 10: con N ≥ L las réplicas no se solapan, y un periodo de la señal repetida es justo x[n] seguida de N − L ceros.</aside>
   </section>
 
-  <!-- 20. Interpolación espectral -->
+  <!-- 21. Interpolación espectral -->
   <section>
     <h2>Interpolación espectral</h2>
     <p>Con \(N \ge L\), la DTFT se reconstruye exactamente a partir de sus muestras:</p>
     <div class="formula">
-      \[ X(f) = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\; e^{-j\pi \frac{(N-1)(f-f_k)}{f_s}}\; \frac{\sin\!\big(\pi N (f-f_k)/f_s\big)}{\sin\!\big(\pi (f-f_k)/f_s\big)} \]
+      \[ X(f) = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\; e^{-j\pi (N-1)(f-f_k)/f_s}\; \frac{\sin\!\big(\pi N (f-f_k)/f_s\big)}{\sin\!\big(\pi (f-f_k)/f_s\big)} \]
     </div>
     <p class="fragment">Cada muestra aporta un núcleo de Dirichlet centrado en \(f_k\). El zero-padding solo hace más densa la interpolación.</p>
     <aside class="notes">La fórmula sale de sustituir x[n] en términos de X[k] y sumar la serie geométrica. No hace falta deducirla completa en clase.</aside>
   </section>
 
-  <!-- 21. Video manim C -->
+  <!-- 22. Video manim C -->
   <section>
     <h2>Zero-padding: la DFT se “llena” hacia la DTFT</h2>
     <video src="media/ZeroPadding.mp4" data-autoplay muted playsinline controls></video>
@@ -295,39 +314,40 @@
     <aside class="notes">Reproducir la animación completa. Pedir a la audiencia que anticipe la respuesta a la pregunta de la siguiente diapositiva.</aside>
   </section>
 
-  <!-- 22. Qué NO hace -->
+  <!-- 23. Qué NO hace -->
   <section>
     <h2>Lo que el zero-padding <em>no</em> hace</h2>
     <div class="two-col">
       <figure>
         <img src="figs/zero_padding.svg" alt="Zero-padding con N = L, 2L, 4L, 16L">
-        <figcaption>Misma curva, más muestras.</figcaption>
+        <figcaption>Misma curva, más muestras. Con 300 y 350 Hz <span style="white-space:nowrap">(\(\Delta = 50\,\text{Hz}\))</span>, el valle ya estaba en la curva: el <span style="white-space:nowrap">zero-padding</span> solo lo deja ver.</figcaption>
       </figure>
       <ul>
         <li class="fragment"><strong>No aumenta la resolución:</strong> \(\Delta f_{\text{res}} \approx f_s/L\) sigue igual</li>
         <li class="fragment"><strong>No añade información:</strong> los dos tonos con \(\Delta = 20\,\text{Hz}\) siguen fusionados</li>
         <li class="fragment">Es un error común pensar que “más ceros = más detalle real”</li>
+        <li class="fragment">Más resolución solo se consigue <strong>observando más tiempo</strong>: \(L\) mayor</li>
       </ul>
     </div>
     <aside class="notes">Pregunta de discusión: ¿por qué el valle no aparece aunque N crezca? Porque la curva continua no cambia.</aside>
   </section>
 
-  <!-- 23. Qué SÍ hace -->
+  <!-- 24. Qué SÍ hace -->
   <section>
     <h2>Lo que el zero-padding <em>sí</em> hace</h2>
     <ul>
       <li class="fragment"><strong>Localiza mejor los picos:</strong> el error máximo de posición es \(\Delta f/2 = f_s/(2N)\)</li>
       <li class="fragment"><strong>Reduce el scalloping:</strong> un tono a medio bin pierde \(3{,}9\,\text{dB}\) con \(N = L\) y solo \(0{,}2\,\text{dB}\) con \(N = 4L\) (ventana rectangular)</li>
       <li class="fragment"><strong>Gráficas suaves:</strong> la rejilla fina evita el efecto de “peine” (picket-fence)</li>
-      <li class="fragment"><strong>Permite interpolar</strong> \(X(f)\) en cualquier frecuencia (diapositiva 20)</li>
+      <li class="fragment"><strong>Permite interpolar</strong> \(X(f)\) en cualquier frecuencia (diapositiva 21)</li>
       <li class="fragment"><strong>Eficiencia:</strong> \(N\) potencia de 2 para usar la FFT radix-2</li>
     </ul>
-    <aside class="notes">Scalloping: sin padding, un tono entre dos bins se lee con menos amplitud (diapositiva 17). Con N = 4L el peor desfase es f_s/(8L) y la pérdida baja a 0,22 dB. Con Hann las pérdidas son 1,3 dB (N = L) y 0,08 dB (N = 4L). Valores de figs/make_figs.py. La diapositiva siguiente lo muestra con un tono concreto.</aside>
+    <aside class="notes">Scalloping: sin padding, un tono entre dos bins se lee con menos amplitud (diapositiva 18). Con N = 4L el peor desfase es f_s/(8L) y la pérdida baja a 0,22 dB. Valores de figs/make_figs.py. La diapositiva siguiente lo muestra con un tono concreto. Sobre la FFT radix-2 basta con nombrarla: el algoritmo es del tema 10.</aside>
   </section>
 
-  <!-- 24. Ejemplo 2: leer la frecuencia de un tono -->
+  <!-- 25. Ejemplo 2: leer la frecuencia de un tono -->
   <section>
-    <h2>Ejemplo: leer la frecuencia de un tono</h2>
+    <h2>Ejemplo 2: leer la frecuencia de un tono</h2>
     <div class="two-col">
       <figure>
         <img src="figs/estimar_tono.svg" alt="Tono de 330 Hz con L = 32: con N = 32 el máximo de la DFT cae en 343,75 Hz; con N = 512, en 330,08 Hz. La curva DTFT es la misma.">
@@ -346,16 +366,27 @@
         <ul class="dense">
           <li class="fragment">Error \(\le \Delta f/2 = f_s/(2N)\), y el scalloping casi desaparece</li>
           <li class="fragment">Error \(\le 1\,\text{Hz}\) ⇒ \(N \ge 500\): se usa \(N = 512\)</li>
-          <li class="fragment">La resolución sigue en \(f_s/L = 31{,}25\,\text{Hz}\): un tono extra en 350 Hz seguiría fundido con este</li>
         </ul>
       </div>
     </div>
-    <aside class="notes">Con N = L el tono cae casi a medio bin (330 Hz = 10,56·fs/N): el máximo se lee en 343,75 Hz y pierde 3 dB. Con N = 16L la lectura queda a 0,08 Hz. La curva es la misma en las dos gráficas: solo cambia dónde se muestrea. Detalle fino: con L = 32, el máximo de la propia DTFT está en 329,89 Hz y no en 330 Hz, por la cola de la imagen en −330 Hz; la cota Δf/2 es respecto a ese máximo. Esto responde la pregunta 2 de la diapositiva 4: se ve el pico con más precisión, pero no aparece detalle nuevo (dos tonos a 20 Hz siguen siendo un solo pico). Valores de figs/make_figs.py.</aside>
+    <aside class="notes">Con N = L el tono cae casi a medio bin (330 Hz = 10,56·fs/N): el máximo se lee en 343,75 Hz y pierde 3 dB. Con N = 16L la lectura queda a 0,08 Hz. La curva es la misma en las dos gráficas: solo cambia dónde se muestrea. Detalle fino: con L = 32, el máximo de la propia DTFT está en 329,89 Hz y no en 330 Hz, por la cola de la imagen en −330 Hz; la cota Δf/2 es respecto a ese máximo. Valores de figs/make_figs.py. La diapositiva siguiente añade un segundo tono.</aside>
   </section>
 
-  <!-- 25. Demo interactiva -->
+  <!-- 26. Ejemplo 2 (cont.): segundo tono en 350 Hz -->
   <section>
-    <h2>Demo: mueve \(L\), \(N\), \(\Delta\) y la ventana</h2>
+    <h2>Ejemplo 2: ¿y si hay otro tono en 350 Hz?</h2>
+    <p class="caption">\(x[n] = \cos(2\pi\cdot 330\,n/f_s) + \cos(2\pi\cdot 350\,n/f_s)\): \(\Delta = 20\,\text{Hz}\), mismo zero-padding \(N = 512\)</p>
+    <figure class="fragment"><img class="wide" src="figs/resolucion_padding.svg" alt="Con L = 32 y N = 512 se ve un solo pico; con L = 128 y N = 512 se ven dos picos en 330 y 350 Hz"></figure>
+    <div class="compare small-cards fragment">
+      <div class="card"><h3>Leer dónde está un tono</h3>Lo mejora \(N\): el zero-padding</div>
+      <div class="card"><h3>Separar dos tonos</h3>Solo lo mejora \(L\): observar más tiempo</div>
+    </div>
+    <aside class="notes">Mismo N = 512 en las dos gráficas: los puntos son igual de densos. Con L = 32 (f_s/L = 31,25 Hz > 20 Hz) la curva tiene un solo pico y el punto medio está en 0,99 del máximo: ningún zero-padding los separa. Con L = 128 (f_s/L = 7,8 Hz) el punto medio baja a 0,26 y se ven los dos. Esto responde la pregunta 2 de la diapositiva 4: con más ceros se ve el pico con más precisión, pero no aparece detalle nuevo. Valores de figs/make_figs.py.</aside>
+  </section>
+
+  <!-- 27. Demo interactiva -->
+  <section>
+    <h2>Demo: mueve \(L\), \(N\) y \(\Delta\)</h2>
     <div class="demo">
       <canvas id="demo-canvas"></canvas>
       <div class="demo-controls">
@@ -363,32 +394,14 @@
         <label>Zero-padding N = L·m <input id="d-N" type="range" min="0" max="4" step="1" value="0"> <span id="v-N"></span></label>
         <label>\(f_1\) [Hz] <input id="d-F1" type="range" min="50" max="400" step="10" value="300"> <span id="v-F1"></span></label>
         <label>\(\Delta\) [Hz] <input id="d-D" type="range" min="5" max="120" step="5" value="50"> <span id="v-D"></span></label>
-        <label>Ventana <select id="d-W"><option value="rect">rectangular</option><option value="hann">Hann</option></select></label>
+        <select id="d-W" hidden aria-hidden="true"><option value="rect">rectangular</option></select>
       </div>
       <p class="readout" id="readout"></p>
     </div>
-    <aside class="notes">Demostración en vivo. Pasos sugeridos: (1) con Δ=20 y N=L, luego subir N a 16L: la forma no cambia. (2) Con Δ=50 y rectangular, bajar L hasta que se fusionen. (3) Cambiar a Hann y observar el ensanchamiento del lóbulo principal.</aside>
+    <aside class="notes">Demostración en vivo. Pasos sugeridos: (1) con Δ=20 y N=L, luego subir N a 16L: la forma no cambia. (2) Con Δ=50, bajar L hasta que se fusionen: la resolución depende de L. (3) Con Δ=20, subir L hasta que aparezca el valle.</aside>
   </section>
 
-  <!-- 26. Cómo aumentar resolución real -->
-  <section>
-    <h2>¿Cómo aumentar la resolución de verdad?</h2>
-    <ul>
-      <li class="fragment"><strong>Observar más tiempo:</strong> \(L\) más grande, resolución \(\approx f_s/L\)</li>
-      <li class="fragment"><strong>Elegir la ventana:</strong> compromiso entre ancho del lóbulo (resolución) y lóbulos laterales (fuga)</li>
-    </ul>
-    <table class="fragment">
-      <thead><tr><th>Ventana</th><th>Ancho lóbulo principal (nulo a nulo)</th><th>Primer lóbulo lateral</th><th>Resolución aprox. (\(L = 32\))</th></tr></thead>
-      <tbody>
-        <tr><td>Rectangular</td><td>\(2 f_s/L\)</td><td>≈ −13 dB</td><td>\(f_s/L = 31{,}25\,\text{Hz}\)</td></tr>
-        <tr><td>Hann</td><td>\(4 f_s/L\)</td><td>≈ −31 dB</td><td>\(\approx 2 f_s/L = 62{,}5\,\text{Hz}\)</td></tr>
-      </tbody>
-    </table>
-    <p class="fragment caption">Ejemplo de la diapositiva 18 (\(\Delta = 50\,\text{Hz}\)): rectangular → valle de \(-10\,\text{dB}\), resueltos; Hann → \(-0{,}3\,\text{dB}\), fundidos. Con Hann hace falta \(\Delta \gtrsim 75\,\text{Hz}\) (con \(80\,\text{Hz}\), valle de \(-6{,}4\,\text{dB}\)).</p>
-    <aside class="notes">La rectangular resuelve mejor dos tonos parecidos; Hann suprime mejor los lóbulos laterales cuando hay un tono fuerte y uno débil (la fuga de la diapositiva 17). Los valores del ejemplo salen de figs/make_figs.py y se pueden ver en la demo cambiando la ventana. Con estos cosenos en fase, Hann muestra además un valle aislado entre Δ ≈ 28 y 40 Hz por interferencia entre los dos tonos; no es resolución real (depende de la fase).</aside>
-  </section>
-
-  <!-- 27. Resumen -->
+  <!-- 28. Resumen -->
   <section>
     <h2>Resumen</h2>
     <table>
@@ -396,21 +409,20 @@
       <tbody>
         <tr><td>\(N\) (zero-padding)</td><td>Densidad de muestreo de \(X(f)\)</td><td>Gráfica más suave</td><td>\(f_s/N\) ↓</td><td>No cambia</td></tr>
         <tr><td>\(L\) (datos)</td><td>Información disponible</td><td>Más detalle real</td><td>No cambia por sí solo</td><td>\(f_s/L\) ↓</td></tr>
-        <tr><td>Ventana \(w[n]\)</td><td>Forma de \(W(f)\)</td><td>Hann: menos fuga, lóbulo más ancho</td><td>No cambia</td><td>Rect. \(\approx f_s/L\) · Hann \(\approx 2f_s/L\)</td></tr>
       </tbody>
     </table>
-    <p class="fragment lead">Ideas clave: \(f_k = k f_s/N\) · \(N \ge L\) evita aliasing temporal · resolución \(\approx f_s/L\) · la fuga es de la ventana, no de la rejilla</p>
+    <p class="fragment lead">Ideas clave: \(f_k = k f_s/N\) · \(N \ge L\) evita aliasing temporal · resolución \(\approx f_s/L\) · la forma del espectro la fija \(L\), no \(N\)</p>
     <aside class="notes">Repaso de las ideas clave. Si queda tiempo, repetir las preguntas de la diapositiva 4.</aside>
   </section>
 
-  <!-- 28. Ejercicios y respaldo -->
+  <!-- 29. Ejercicios y respaldo -->
   <section>
     <h2>Ejercicios de repaso</h2>
     <ol>
       <li class="fragment">\(f_s = 8000\,\text{Hz}\), \(L = 256\). ¿Cuál es \(\Delta f\) con \(N = 256\)? ¿Y con \(N = 1024\)? ¿Cuál es \(f_s/L\)?</li>
       <li class="fragment">Con \(f_s = 8000\,\text{Hz}\), ¿qué \(N\) mínimo da \(\Delta f \le 1\,\text{Hz}\)?</li>
       <li class="fragment">Dos tonos a 1000 Hz y 1040 Hz con \(L = 64\) y \(f_s = 8000\,\text{Hz}\). ¿Se resuelven? ¿Ayuda un zero-padding a \(N = 4096\)?</li>
-      <li class="fragment">Se filtra \(x\) (\(L = 100\)) con \(h\) (\(M = 29\)) usando la FFT. ¿Qué \(N\) mínimo evita la convolución circular?</li>
+      <li class="fragment">Se filtra \(x\) (\(L = 100\)) con \(h\) (\(M = 29\)) multiplicando DFT. ¿Qué \(N\) mínimo evita la convolución circular?</li>
     </ol>
     <div class="fragment backup">
       <h3>Respaldo: equivalencia con \(\omega\)</h3>

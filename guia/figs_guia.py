@@ -3,7 +3,7 @@
 Ejecutar desde la carpeta de la presentación:
     python guia/figs_guia.py
 Escribe PDF en guia/figs/. Usa los mismos números que figs/make_figs.py
-(fs = 1000 Hz, L = 32, tonos de 300 Hz, ejemplos de las diapositivas 12, 18 y 24).
+(fs = 1000 Hz, L = 32, tonos de 300 Hz, ejemplos de las diapositivas 12, 19 y 25).
 """
 import os
 import sys
@@ -50,7 +50,7 @@ def guardar(fig, nombre):
 
 
 def fig_muestreo_tiempo():
-    """Sección 2: muestrear un coseno de 300 Hz a fs = 1000 Hz; 1300 Hz da las mismas muestras."""
+    """Sección 1.2: muestrear un coseno de 300 Hz a fs = 1000 Hz; 1300 Hz da las mismas muestras."""
     t = np.linspace(0, 0.010, 2000)
     n = np.arange(11)
     fig, ax = plt.subplots(figsize=(6.4, 2.6))
@@ -65,7 +65,7 @@ def fig_muestreo_tiempo():
 
 
 def fig_flechas():
-    """Sección 2: suma de N exponenciales e^{j2πkm/N}: se cancelan salvo si m es múltiplo de N."""
+    """Sección 1.4: suma de N exponenciales e^{j2πkm/N}: se cancelan salvo si m es múltiplo de N."""
     N = 8
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.0))
     for ax, m, titulo in ((axes[0], 0, r"$m = 0$: las 8 flechas coinciden, suma $= N = 8$"),
@@ -88,7 +88,7 @@ def fig_flechas():
 
 
 def fig_dtft_vs_dft():
-    """Sección 4 (diap. 5): DTFT continua y sus N = L = 32 muestras."""
+    """Sección 3 (diap. 5): DTFT continua y sus N = L = 32 muestras."""
     n = np.arange(L)
     x = np.cos(2 * np.pi * 300 * n / FS) + np.cos(2 * np.pi * 350 * n / FS)
     f = np.linspace(0, FS, 2000, endpoint=False)
@@ -111,7 +111,7 @@ def fig_dtft_vs_dft():
 
 
 def fig_periodizacion():
-    """Sección 5 (diap. 8-12): x = {1,2,3,2,1} repetida cada N = 4 y su suma x_4[n]."""
+    """Sección 4 (diap. 8-12): x = {1,2,3,2,1} repetida cada N = 4 y su suma x_4[n]."""
     x = np.array([1, 2, 3, 2, 1.0])
     N = 4
     fig, axes = plt.subplots(2, 1, figsize=(6.4, 3.8), sharex=True)
@@ -140,7 +140,7 @@ def fig_periodizacion():
 
 
 def fig_dirichlet():
-    """Sección 6 (diap. 15-16): |W(f)| de la rectangular, L = 32, en dB."""
+    """Sección 5 (diap. 16): |W(f)| de la rectangular, L = 32, en dB."""
     n = np.arange(L)
     f = np.linspace(-250, 250, 5001)
     W = np.abs(dtft(np.ones(L), f)) / L
@@ -164,14 +164,19 @@ def fig_dirichlet():
 
 
 def fig_dos_tonos():
-    """Sección 6 (diap. 18): 300 Hz + 320 Hz (fundidos) y 300 Hz + 350 Hz (resueltos)."""
+    """Sección 5 (diap. 19): 300 Hz + 320 Hz (fundidos) y 300 Hz + 350 Hz (resueltos)."""
     n = np.arange(L)
     f = np.linspace(150, 500, 3000)
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.6), sharey=True)
     for ax, f2 in zip(axes, (320.0, 350.0)):
         x = np.cos(2 * np.pi * 300 * n / FS) + np.cos(2 * np.pi * f2 * n / FS)
         X = np.abs(dtft(x, f))
-        X /= X.max()
+        esc = X.max()
+        X /= esc
+        # Cada tono por separado (discontinuo) y su suma (continuo), como en la diapositiva
+        for fi in (300.0, f2):
+            Xi = np.abs(dtft(np.cos(2 * np.pi * fi * n / FS), f)) / esc
+            ax.plot(f, Xi, color=C_GRIS, lw=0.8, ls="--")
         ax.plot(f, X, color=C_CURVA, lw=1.2)
         for fi in (300.0, f2):
             ax.axvline(fi, color=C_MUESTRA, ls="--", lw=0.8)
@@ -187,7 +192,7 @@ def fig_dos_tonos():
 
 
 def fig_fuga_bin():
-    """Sección 7 (diap. 17): tono en un bin (250 Hz) y a medio bin (265,625 Hz), N = L."""
+    """Sección 6 (diap. 18): tono en un bin (250 Hz) y a medio bin (265,625 Hz), N = L."""
     n = np.arange(L)
     f = np.linspace(0, FS / 2, 2000)
     fk = np.arange(L // 2 + 1) * FS / L
@@ -209,7 +214,7 @@ def fig_fuga_bin():
 
 
 def fig_zero_padding():
-    """Sección 8 (diap. 21-22): N = L, 2L, 4L, 16L sobre la misma DTFT (300 + 350 Hz)."""
+    """Sección 7 (diap. 22-23): N = L, 2L, 4L, 16L sobre la misma DTFT (300 + 350 Hz)."""
     n = np.arange(L)
     x = np.cos(2 * np.pi * 300 * n / FS) + np.cos(2 * np.pi * 350 * n / FS)
     f = np.linspace(0, 500, 3000)
@@ -233,7 +238,7 @@ def fig_zero_padding():
 
 
 def fig_ventanas():
-    """Sección 9 (diap. 26): espectro de la rectangular y de Hann, L = 32, en dB."""
+    """Ya no se usa en la guía (ventanas = tema 9): rectangular frente a Hann, L = 32, en dB."""
     f = np.linspace(-250, 250, 5001)
     fig, ax = plt.subplots(figsize=(6.4, 2.8))
     for w, col, lab in ((np.ones(L), C_CURVA, "rectangular"), (np.hanning(L), C_MUESTRA, "Hann")):
@@ -248,7 +253,7 @@ def fig_ventanas():
 
 
 def fig_estimar_tono():
-    """Parte III (diap. 24): tono de 330 Hz con N = L y N = 16L."""
+    """Parte III (diap. 25): tono de 330 Hz con N = L y N = 16L."""
     n = np.arange(L)
     x = np.cos(2 * np.pi * 330 * n / FS)
     f = np.linspace(260, 400, 1500)

@@ -78,10 +78,22 @@ figcaption, .caption { color: var(--muted); font-size: 0.7em; margin-top: 0.4em;
 .demo-controls label { display: flex; align-items: center; gap: 0.5em; min-width: 0; }
 .demo-controls input[type=range] { flex: 1 1 0; min-width: 0; width: 100%; height: auto; cursor: pointer; }
 .demo-controls select { background: var(--card); color: var(--fg); border: 1px solid var(--grid); padding: 0.2em; }
-.demo-controls span { color: var(--accent); min-width: 8em; white-space: nowrap; }
+.demo-controls span[id^="v-"] { color: var(--accent); min-width: 8em; white-space: nowrap; }
 .readout { font-size: 0.6em; color: var(--fg); margin-top: 0.5em; line-height: 1.5; }
 
 /* Móvil / pantallas estrechas: una columna */
 @media (max-width: 760px) {
   .two-col, .compare, .demo-controls { grid-template-columns: 1fr; }
 }
+
+/* Ejemplos con figuras (diap. 12 y 17) */
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3em; }
+.grid4 figure img { max-height: 320px; }
+.grid4 + .caption { margin-top: 0.1em; }
+.reveal .small-lead { font-size: 0.75em; margin-top: 0.3em; }
+.acc { color: var(--accent); }
+.grid4.big figure img { max-height: 420px; }
+figure img.wide { max-height: 330px; }
+.reveal .small-cards { font-size: 0.7em; margin-top: 0.4em; }
+.reveal .small-cards .card { padding: 0.5em 0.9em; }
+.reveal .small-cards h3 { font-size: 1.05em; margin-bottom: 0.15em; }

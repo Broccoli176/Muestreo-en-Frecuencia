@@ -2,7 +2,7 @@
 %  Guía para exponer: "Muestreo en frecuencia y zero-padding"
 %  Señales y Sistemas - Tema 8
 %
-%  Compilar con pdflatex DOS veces (índice y referencias):
+%  Compilar con pdflatex TRES veces (índice y referencias):
 %     pdflatex --disable-installer guia_expositor.tex
 %  No usa hyperref, latexmk ni titlesec (no están disponibles en este equipo).
 %  Figuras: python guia/figs_guia.py  (escribe guia/figs/*.pdf)
@@ -113,7 +113,7 @@
   \vspace{0.4cm}
   {\LARGE Muestreo en frecuencia y zero-padding\par}
   \vspace{0.5cm}
-  {\large Teoría desde cero, guion de las 28 diapositivas\\ y ejemplos y ejercicios resueltos\par}
+  {\large Teoría desde cero, guion de las 29 diapositivas\\ y ejemplos y ejercicios resueltos\par}
   \vspace{0.6cm}
   \textcolor{azul}{\rule{\textwidth}{0.6pt}}\par
 \end{center}
@@ -122,17 +122,17 @@
 
 \begin{idea}[Cómo usar esta guía]
 Esta guía es para quien va a exponer la presentación \emph{Muestreo en frecuencia y
-zero-padding} (28 diapositivas, unos 38 minutos). No hace falta conocer el tema de antemano:
+zero-padding} (29 diapositivas, unos 38 minutos). No hace falta conocer el tema de antemano:
 la Parte~I empieza desde lo más básico.
 
 \begin{itemize}[leftmargin=1.2em]
   \item \textbf{Parte I. Teoría desde cero} (secciones 1 a 9). Léela en orden. Cada apartado
-        dice qué diapositivas explica, por ejemplo \diap{14}.
+        dice qué diapositivas explica, por ejemplo \diap{15}.
   \item \textbf{Parte II. Guion por diapositiva.} Qué hay en pantalla, qué decir, qué hacer
         (videos, demo) y cómo pasar a la siguiente. La marca \clic\ indica que hay que avanzar
         para que aparezca el siguiente elemento.
   \item \textbf{Parte III. Ejemplos y ejercicios resueltos}, paso a paso: los ejemplos de las
-        diapositivas 12, 18 y 24 y los cuatro ejercicios de la 28.
+        diapositivas 12--13, 19 y 25--26 y los cuatro ejercicios de la 29.
   \item \textbf{Hoja resumen} al final, con las fórmulas y los números para tener a mano.
 \end{itemize}
 
@@ -140,6 +140,14 @@ Plan de estudio sugerido: (1) lee la Parte~I con la presentación abierta al lad
 (2) resuelve tú los ejercicios de la Parte~III antes de mirar las soluciones;
 (3) ensaya en voz alta con la Parte~II y cronometra.
 \end{idea}
+
+\begin{cuidado}[Límites con los temas 9 y 10]
+Los grupos siguientes exponen la \textbf{fuga espectral y las ventanas} (tema 9) y la
+\textbf{FFT} (tema 10). Aquí solo se usan como herramientas: de la ventana rectangular, el
+ancho del lóbulo principal (de ahí sale la resolución $f_s/L$); de la fuga, su nombre; de la
+FFT, que calcula la DFT. No expliques los lóbulos laterales, otras ventanas (Hann, Hamming),
+el algoritmo de la FFT ni su complejidad. Si preguntan, di que lo verán en esos temas.
+\end{cuidado}
 
 \textbf{Convenciones.} Las frecuencias se dan siempre en hercios (Hz). $f_s$ es la frecuencia
 de muestreo. El ejemplo principal usa $f_s = 1000\ \text{Hz}$ y $L = 32$ muestras. Los números
@@ -183,6 +191,7 @@ Quédate con esta frase: \emph{$L$ mide cuánto tiempo miramos la señal}. Más 
 que de $L$ depende cuánto detalle en frecuencia podemos ver.
 
 \subsection{Tonos y frecuencia en hercios}
+\label{sec:tonos}
 
 El ejemplo más simple de señal es un \textbf{tono}, un coseno de frecuencia $f_0$:
 \[
@@ -244,6 +253,7 @@ interesan su \textbf{magnitud} $|\cdot|$ (cuánto mide la flecha) y su \textbf{f
 dónde apunta).
 
 \subsection{Dos sumas que aparecen en todo el tema}
+\label{sec:sumas}
 
 \textbf{Suma geométrica.} Para $r \neq 1$,
 \[
@@ -296,7 +306,8 @@ de longitud $3 + 3 - 1 = 5$. Esta secuencia es la del ejemplo de la diapositiva~
 \begin{idea}
 \textbf{Convolución en el tiempo $\Longleftrightarrow$ producto en frecuencia}, y al revés:
 \textbf{producto en el tiempo $\Longleftrightarrow$ convolución en frecuencia}. La primera
-mitad se usa en la diapositiva~13 (filtrar con la FFT) y la segunda en la~15 (enventanado).
+mitad se usa en la diapositiva~14 (convolución con la DFT); la segunda es la base del
+enventanado, que se estudia en el tema~9.
 \end{idea}
 
 % ---------------------------------------------------------------------
@@ -350,12 +361,12 @@ solo puede evaluar $X(f)$ en un número finito de frecuencias. De ahí salen las
 de la presentación:
 \begin{enumerate}
   \item ¿Cuántos puntos hacen falta para no perder información? Respuesta en la
-        sección~\ref{sec:dualidad} (diap.~10 y 12): $N \ge L$.
+        sección~\ref{sec:dualidad} (diap.~10, 12 y 13): $N \ge L$.
   \item ¿Puedo ver más detalle espectral sin medir más datos? Respuesta en las
-        secciones~\ref{sec:resolucion} a~\ref{sec:zp} (diap.~14 a 24): no; el detalle real
+        secciones~\ref{sec:resolucion} a~\ref{sec:zp} (diap.~15 a 26): no; el detalle real
         lo fija $L$.
   \item ¿Qué parte de lo que veo es real y qué parte es artefacto de la rejilla? Respuesta en
-        la sección~\ref{sec:fuga} (diap.~17).
+        la sección~\ref{sec:fuga} (diap.~18).
 \end{enumerate}
 
 % ---------------------------------------------------------------------
@@ -374,9 +385,8 @@ Cada punto $k$ de la rejilla se llama \textbf{bin}. Evaluar la DTFT en la rejill
   X[k] = X(f_k) = \sum_{n=0}^{L-1} x[n]\, e^{-j2\pi k n/N}.
 \]
 Si $N \ge L$, esta es exactamente la \textbf{DFT de $N$ puntos} de $x[n]$ (completada con
-ceros hasta $N$). La \textbf{FFT} es un algoritmo rápido para calcular la DFT: hace del
-orden de $N\log_2 N$ operaciones en lugar de $N^2$. Es decir: \emph{lo que calcula la FFT son
-muestras de la DTFT}.
+ceros hasta $N$). La \textbf{FFT} es un algoritmo rápido para calcular la DFT (cómo funciona
+es el tema~10). Es decir: \emph{lo que calcula la FFT son muestras de la DTFT}.
 
 \begin{figure}[htbp]
   \centering
@@ -415,7 +425,7 @@ dos funciones para esto:
 % ---------------------------------------------------------------------
 \section{La dualidad: muestrear en frecuencia repite la señal en el tiempo}
 \label{sec:dualidad}
-\diap{8--13}
+\diap{8--14}
 
 \subsection{El resultado}
 
@@ -426,7 +436,7 @@ obtenemos $x[n]$, sino la señal \textbf{repetida cada $N$ muestras y sumada}:
          = \sum_{r=-\infty}^{\infty} x[n + rN].
 \]
 Es la \textbf{dualidad} del muestreo. Al muestrear en el tiempo, el espectro se repite cada
-$f_s$ (sección 1.2). Al muestrear en frecuencia, la señal se repite cada $N$ muestras.
+$f_s$ (sección~\ref{sec:tonos}). Al muestrear en frecuencia, la señal se repite cada $N$ muestras.
 
 \needspace{14\baselineskip}
 \subsection{La deducción, paso a paso}
@@ -441,7 +451,7 @@ $f_s$ (sección 1.2). Al muestrear en frecuencia, la señal se repite cada $N$ m
   \[
     x_N[n] = \sum_{m} x[m]\;\underbrace{\frac{1}{N}\sum_{k=0}^{N-1} e^{-j2\pi k(m-n)/N}}_{\text{suma de flechas}}.
   \]
-  \item Por la identidad de la sección 1.4, la suma de flechas vale $1$ si $m - n$ es múltiplo
+  \item Por la identidad de la sección~\ref{sec:sumas}, la suma de flechas vale $1$ si $m - n$ es múltiplo
         de $N$ y $0$ en otro caso. Solo sobreviven los $m = n + rN$:
   \[
     x_N[n] = \sum_{r} x[n + rN].
@@ -474,7 +484,7 @@ $N = 16$: las réplicas desplazadas $16$ muestras se suman y el resultado ya no 
 la señal original. El error aparece \emph{en el tiempo}, aunque lo que hicimos fue muestrear
 \emph{en frecuencia}.
 
-\textbf{Ejemplo resuelto de la diapositiva 12}: la secuencia $\{1, 2, 3, 2, 1\}$ con
+\textbf{Ejemplo resuelto de las diapositivas 12 y 13}: la secuencia $\{1, 2, 3, 2, 1\}$ con
 $N = 8, 5, 4$ y $3$. Está entero, con todas las cuentas, en la Parte III (ejemplo A).
 
 \begin{idea}[Respuesta a la pregunta 1]
@@ -484,10 +494,10 @@ $x[n]$, y con $x[n]$ se puede volver a calcular $X(f)$ en cualquier frecuencia
 \end{idea}
 
 \subsection{Aplicación: convolución con la DFT}
-\diap{13}
+\diap{14}
 
 Para filtrar una señal $x$ (longitud $L$) con un filtro $h$ (longitud $M$) se puede usar la
-FFT: se multiplica $Y[k] = X[k]\,H[k]$ y se aplica la IDFT. Como la convolución se vuelve
+DFT: se multiplica $Y[k] = X[k]\,H[k]$ y se aplica la IDFT. Como la convolución se vuelve
 producto, $Y[k]$ son muestras de $Y(f) = X(f)H(f)$, y la dualidad nos dice qué sale:
 \[
   \text{IDFT}_N\{X[k]H[k]\} = \sum_{r} y[n + rN],
@@ -503,19 +513,19 @@ y para conseguirlo se rellenan $x$ y $h$ con ceros hasta $N$.
 $x = h = \{1, 1\}$. La convolución lineal es $\{1, 2, 1\}$ (longitud $3$).
 Con $N = 2$ la IDFT da $\{2, 2\}$: la última muestra se sumó a la primera.
 Con $N = 3$ da $\{1, 2, 1\}$, la respuesta correcta. En la diapositiva:
-$L = M = 32 \Rightarrow N \ge 63$, y se usa una FFT de $N = 64$.
+$L = M = 32 \Rightarrow N \ge 63$, y se suele tomar $N = 64$.
 \end{ejemplo}
 
-Esta es la base de los métodos \emph{overlap-add} y \emph{overlap-save} para filtrar señales
-largas por bloques.
+Cómo se hace esto rápido con la FFT, y sus aplicaciones, es materia del tema~10; aquí solo
+interesa la condición $N \ge L + M - 1$, que es aliasing temporal.
 
 % ---------------------------------------------------------------------
 \section{Resolución espectral: por qué depende de $L$}
 \label{sec:resolucion}
-\diap{14--16 y 18}
+\diap{15--17 y 19}
 
 \subsection{Espaciado de la rejilla no es resolución}
-\diap{14}
+\diap{15}
 
 Es la idea más importante del tema. Hay dos cantidades distintas:
 \begin{center}
@@ -540,35 +550,15 @@ $\Delta = f_2 - f_1$, sin la $f$. En la exposición no los mezcles.
 el enfoque de la cámara. Si la foto está desenfocada, ponerle más píxeles la hace más suave,
 pero no más nítida.
 
-\subsection{Observar $L$ muestras es enventanar}
-\diap{15}
+\subsection{Observar $L$ muestras: la ventana rectangular y el criterio de Rayleigh}
+\diap{16--17}
 
-En la práctica solo vemos un tramo de la señal. Eso equivale a multiplicarla por una
-\textbf{ventana} rectangular:
-\[
-  x_L[n] = x[n]\,w[n], \qquad
-  w[n] = \begin{cases} 1, & 0 \le n \le L-1,\\ 0, & \text{fuera}.\end{cases}
-\]
-Como un producto en el tiempo es una convolución en frecuencia,
-\[
-  X_L(f) = \frac{1}{f_s}\int_{-f_s/2}^{f_s/2} X(\nu)\,W(f - \nu)\,d\nu .
-\]
-Para un tono $\cos(2\pi f_1 n/f_s)$, cuyo espectro son dos impulsos en $\pm f_1$, la
-convolución coloca una copia de $W(f)$ en cada impulso:
-\[
-  X_L(f) = \tfrac12\bigl[W(f - f_1) + W(f + f_1)\bigr].
-\]
-\textbf{Cada tono se convierte en una copia de $W(f)$ centrada en su frecuencia.} Por tanto,
-la forma del espectro que vemos la fija la ventana, es decir $L$, y no $N$.
-
-\begin{cuidado}[Notación]
-Solo en esta sección, $x[n]$ es la señal completa (sin límite de duración) y $X(f)$ su espectro
-ideal; lo que observamos son las $L$ muestras $x_L[n]$, con espectro $X_L(f)$. En el resto de
-la guía, $x[n]$ ya son esas $L$ muestras y $X(f)$ es la curva que vemos, es decir, $X_L(f)$.
-\end{cuidado}
-
-\subsection{La ventana rectangular y el criterio de Rayleigh}
-\diap{16}
+En la práctica solo vemos un tramo de $L$ muestras de la señal. Eso equivale a multiplicarla
+por una \textbf{ventana rectangular} $w[n]$, que vale $1$ en $0 \le n \le L-1$ y $0$ fuera.
+El resultado que nos interesa es este: \textbf{cada tono se ve como una copia del espectro de
+la ventana, $W(f)$, centrada en su frecuencia}. Por tanto, la forma del espectro que vemos la
+fija $L$, y no $N$. (Por qué es así ---producto en el tiempo, convolución en frecuencia--- y qué
+pasa con otras ventanas es lo que desarrolla el tema~9.)
 
 Calculemos $W(f)$ con la suma geométrica, llamando $\theta = 2\pi f/f_s$:
 \[
@@ -587,8 +577,8 @@ se usa $e^{ja} - e^{-ja} = 2j\sin a$.) Su magnitud es el \textbf{núcleo de Diri
   \item Se anula cuando $\pi L f/f_s = \pi m$, es decir, en $f = m\,f_s/L$ con
         $m = \pm1, \pm2, \dots$ Los \textbf{primeros nulos} están en $\pm f_s/L$, así que el
         \textbf{lóbulo principal} mide $2f_s/L$ de nulo a nulo.
-  \item Entre nulos hay \textbf{lóbulos laterales}; el primero está unos $13\ \text{dB}$ por
-        debajo del principal (figura~\ref{fig:dirichlet}).
+  \item Entre nulos hay \textbf{lóbulos laterales} (figura~\ref{fig:dirichlet}). En la
+        exposición no se detallan: son el origen de la fuga espectral, tema~9.
 \end{itemize}
 
 \begin{figure}[H]
@@ -604,58 +594,61 @@ $L = 32$: $f_s/L = 31{,}25\ \text{Hz}$. Es una regla aproximada: también influy
 amplitudes y la fase relativa de los tonos. Con los dos cosenos en fase de la presentación,
 el valle aparece ya desde $\Delta \approx 25\ \text{Hz}$.
 
-\textbf{Ejemplo de la diapositiva 18}: $300\ \text{Hz}$ más un segundo tono a $20$ o
+\textbf{Ejemplo de la diapositiva 19}: $300\ \text{Hz}$ más un segundo tono a $20$ o
 $50\ \text{Hz}$ de distancia (figura~\ref{fig:dostonos}). Está resuelto en la Parte III
 (ejemplo B).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\textwidth]{dos_tonos.pdf}
-  \caption{Dos tonos con $L = 32$. Con $\Delta = 20\ \text{Hz} < f_s/L$ se funden en un pico;
-  con $\Delta = 50\ \text{Hz} > f_s/L$ aparece un valle (punto azul, $0{,}31$ del máximo).}
+  \caption{Dos tonos con $L = 32$. En gris discontinuo, cada tono por separado; en negro, su
+  suma. Con $\Delta = 20\ \text{Hz} < f_s/L$ se funden en un pico; con
+  $\Delta = 50\ \text{Hz} > f_s/L$ aparece un valle (punto azul, $0{,}31$ del máximo).}
   \label{fig:dostonos}
 \end{figure}
 
 % ---------------------------------------------------------------------
-\section{Fuga espectral y el tono que «cae en un bin»}
+\section{El tono que «cae en un bin» y el scalloping}
 \label{sec:fuga}
-\diap{17}
+\diap{18}
 
-\textbf{Fuga espectral.} Como cada tono se convierte en una copia de $W(f)$, sus lóbulos
-laterales reparten parte de su energía por todo el eje de frecuencias. Un tono fuerte puede
-tapar con su fuga a un tono débil cercano.
+Como cada tono se convierte en una copia de $W(f)$, la curva $X(f)$ de un tono no es una raya:
+tiene el lóbulo principal y los laterales. A esa energía fuera del pico se le llama
+\textbf{fuga espectral}; en la exposición solo se nombra, porque la desarrolla el tema~9.
+Lo que nos toca aquí es cómo la \emph{rejilla} cambia lo que vemos de esa curva.
 
 \textbf{Tono en un bin.} Si la frecuencia del tono coincide con un punto de la rejilla,
-$f_0 = k\,f_s/N$ con $N = L$, las demás muestras caen justo en los nulos de $D_L$ (que están
+$f_0 = k\,f_s/N$ con $N = L$, las demás muestras caen justo en los nulos de $W(f)$ (que están
 cada $f_s/L = \Delta f$). La DFT muestra entonces \textbf{una sola raya}. La fuga sigue
 estando en la curva $X(f)$, pero la rejilla no la ve. Ejemplo: $f_0 = 250\ \text{Hz} = 8
 \cdot 31{,}25\ \text{Hz}$.
 
 \textbf{Tono a medio bin.} Si $f_0 = 8{,}5\,f_s/N = 265{,}625\ \text{Hz}$, las muestras ya no
-caen en los nulos: la fuga aparece en todos los bins y, además, el pico de la DFT baja a
+caen en los nulos: aparecen valores en todos los bins y, además, el pico de la DFT baja a
 $0{,}64$ de su valor real, es decir $-3{,}9\ \text{dB}$. Esta pérdida se llama
 \textbf{scalloping} (o efecto «valla»). La figura~\ref{fig:fuga} muestra los dos casos.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth]{fuga_bin.pdf}
-  \caption{Un tono con $N = L = 32$. Arriba, en un bin: una sola raya. Abajo, a medio bin: la
-  fuga aparece en todos los bins y el pico pierde $3{,}9\ \text{dB}$.}
+  \caption{Un tono con $N = L = 32$. Arriba, en un bin: una sola raya. Abajo, a medio bin:
+  aparecen valores en todos los bins y el pico pierde $3{,}9\ \text{dB}$.}
   \label{fig:fuga}
 \end{figure}
 
 \begin{idea}[Respuesta a la pregunta 3]
 Lo real es la curva $X(f)$. Lo que depende de la rejilla es \emph{dónde caen las muestras}:
-por eso un mismo tono puede parecer una raya limpia o un espectro lleno de fuga.
+por eso un mismo tono puede parecer una raya limpia o un espectro con valores en todos los
+bins.
 \end{idea}
 
 % ---------------------------------------------------------------------
 \section{Zero-padding}
 \label{sec:zp}
-\diap{19--24}
+\diap{20--26}
 
 \subsection{Qué es}
-\diap{19}
+\diap{20}
 
 Hacer \textbf{zero-padding} es añadir $N - L$ ceros al final de la señal antes de la FFT:
 \[
@@ -669,11 +662,11 @@ Por eso $x_N[n]$ es el mismo símbolo de la sección~\ref{sec:dualidad}: con $N 
 réplicas no se solapan, y un periodo de la señal repetida es justo $x[n]$ seguida de ceros.
 
 \subsection{Interpolación espectral}
-\diap{20}
+\diap{21}
 
 Con $N \ge L$, la curva entera $X(f)$ se reconstruye a partir de sus $N$ muestras:
 \[
-  X(f) = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\; e^{-j\pi \frac{(N-1)(f-f_k)}{f_s}}\;
+  X(f) = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\; e^{-j\pi (N-1)(f-f_k)/f_s}\;
          \frac{\sin\!\big(\pi N (f-f_k)/f_s\big)}{\sin\!\big(\pi (f-f_k)/f_s\big)} .
 \]
 No hace falta memorizarla. La idea es que \textbf{cada muestra aporta un núcleo de Dirichlet
@@ -682,9 +675,9 @@ que esa interpolación se calcule en más puntos. (Sale de escribir $x[n]$ con l
 sustituirlo en la DTFT, sumando una serie geométrica.)
 
 \subsection{Lo que no hace y lo que sí hace}
-\diap{21--23}
+\diap{22--24}
 
-\textbf{El video de la diapositiva 21} usa los tonos de $300$ y $350\ \text{Hz}$ con
+\textbf{El video de la diapositiva 22} usa los tonos de $300$ y $350\ \text{Hz}$ con
 $N = L, 2L, 4L$ y $16L$: los puntos se van «llenando» hasta dibujar la curva, que es la misma
 en todos los casos (figura~\ref{fig:zp}).
 
@@ -712,71 +705,40 @@ en todos los casos (figura~\ref{fig:zp}).
         estuvo en la curva: el zero-padding lo hizo visible, no lo creó.
   \item \textbf{Localiza mejor los picos}: el error de posición es como mucho
         $\Delta f/2 = f_s/(2N)$.
-  \item \textbf{Reduce el scalloping}: un tono a medio bin pierde $3{,}9\ \text{dB}$ con
-        $N = L$ y solo $0{,}22\ \text{dB}$ con $N = 4L$ (ventana rectangular).
+  \item \textbf{Reduce el scalloping}: en el peor caso (el tono a medio bin de la rejilla que
+        se use) pierde $3{,}9\ \text{dB}$ con $N = L$ y solo $0{,}22\ \text{dB}$ con $N = 4L$
+        (ventana rectangular). Con $N = 4L$ el peor desfase es $f_s/(8L)$; el tono de
+        $265{,}625\ \text{Hz}$ de la sección~\ref{sec:fuga} cae justo en un bin y no pierde nada.
   \item \textbf{Da gráficas suaves}: evita el efecto «peine» (\emph{picket-fence}).
-  \item \textbf{Permite elegir $N$ potencia de 2}, lo que hace más eficiente la FFT.
+  \item \textbf{Permite elegir $N$ potencia de 2}, lo que conviene a la FFT (tema~10).
 \end{itemize}
 
-\textbf{Ejemplo de la diapositiva 24}: leer la frecuencia de un tono de $330\ \text{Hz}$ con
-$N = 32$, $128$ y $512$. Resuelto en la Parte III (ejemplo C).
+\textbf{Ejemplo de las diapositivas 25 y 26}: leer la frecuencia de un tono de $330\ \text{Hz}$
+con $N = 32$, $128$ y $512$, y después añadir un segundo tono en $350\ \text{Hz}$. Resuelto en
+la Parte III (ejemplo C).
 
 \begin{idea}[Respuesta a la pregunta 2]
 ¿Puedo ver más detalle espectral sin medir más datos? \textbf{No.} El zero-padding dibuja
 mejor la misma curva, pero el detalle real (la resolución) solo mejora observando más tiempo
-(más $L$) o, con un compromiso, cambiando la ventana.
+(más $L$).
 \end{idea}
 
 % ---------------------------------------------------------------------
-\section{Ventanas: rectangular frente a Hann}
-\label{sec:ventanas}
-\diap{25--26}
+\section{La demo interactiva}
+\label{sec:demo}
+\diap{27}
 
-Para aumentar la resolución de verdad hay dos caminos: \textbf{observar más tiempo} (más $L$)
-o \textbf{elegir otra ventana}. La ventana de Hann
-\[
-  w[n] = 0{,}5 - 0{,}5\cos\!\left(\frac{2\pi n}{L-1}\right), \quad 0 \le n \le L-1,
-\]
-baja suavemente a cero en los bordes. Eso reduce mucho los lóbulos laterales (menos fuga),
-a cambio de un lóbulo principal el doble de ancho (menos resolución), como se ve en la
-figura~\ref{fig:ventanas}.
-
-\begin{center}
-\begin{tabular}{@{}lccc@{}}
-  \toprule
-  \textbf{Ventana} & \textbf{Lóbulo principal (nulo a nulo)} & \textbf{1.\textsuperscript{er} lóbulo lateral} & \textbf{Resolución ($L = 32$)} \\
-  \midrule
-  Rectangular & $2f_s/L$ & $\approx -13\ \text{dB}$ & $f_s/L = 31{,}25\ \text{Hz}$ \\
-  Hann        & $4f_s/L$ & $\approx -31\ \text{dB}$ & $\approx 2f_s/L = 62{,}5\ \text{Hz}$ \\
-  \bottomrule
-\end{tabular}
-\end{center}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.88\textwidth]{ventanas.pdf}
-  \caption{Espectro de las ventanas rectangular y de Hann con $L = 32$: Hann tiene el lóbulo
-  principal más ancho y los laterales mucho más bajos.}
-  \label{fig:ventanas}
-\end{figure}
-
-Con el ejemplo de $\Delta = 50\ \text{Hz}$: la rectangular da un valle de $-10\ \text{dB}$
-(resueltos), y Hann solo $-0{,}3\ \text{dB}$ (fundidos). Hann necesita
-$\Delta \gtrsim 75\ \text{Hz}$; con $80\ \text{Hz}$ el valle es de $-6{,}4\ \text{dB}$.
-
-\textbf{¿Cuál usar?} La rectangular separa mejor dos tonos cercanos de amplitud parecida.
-Hann es mejor cuando hay un tono fuerte y uno débil: su fuga más baja evita que el fuerte
-tape al débil.
-
-\textbf{La demo de la diapositiva 25} dibuja la DTFT de dos tonos (curva blanca) y sus
-muestras $X[k]$ (puntos guinda) entre $0$ y $f_s/2$, con $f_s = 1000\ \text{Hz}$. Tiene
-controles para $L$ (de 8 a 128), el zero-padding ($N = L$, $2L$, $4L$, $8L$ o $16L$), $f_1$,
-la separación $\Delta$ y la ventana. Debajo indica $\Delta f$, la resolución aproximada y si
-los tonos se resuelven (si hay valle por debajo de $-3\ \text{dB}$ en el punto medio).
+\textbf{La demo de la diapositiva 27} dibuja la DTFT de dos tonos (curva blanca) y sus
+muestras $X[k]$ (puntos guinda) entre $0$ y $f_s/2$, con $f_s = 1000\ \text{Hz}$ y ventana
+rectangular. Tiene controles para $L$ (de 8 a 128), el zero-padding ($N = L$, $2L$, $4L$,
+$8L$ o $16L$), $f_1$ y la separación $\Delta$. Debajo indica $\Delta f$, la resolución
+aproximada $f_s/L$ y si los tonos se resuelven (si hay valle por debajo de $-3\ \text{dB}$ en
+el punto medio). Es la simulación del tema: permite comprobar en vivo que $N$ cambia la
+rejilla y $L$ cambia la curva.
 
 % ---------------------------------------------------------------------
 \section{Resumen de ideas clave}
-\diap{27}
+\diap{28}
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
@@ -785,7 +747,6 @@ los tonos se resuelven (si hay valle por debajo de $-3\ \text{dB}$ en el punto m
   \midrule
   $N$ (zero-padding) & densidad de muestreo de $X(f)$ & $f_s/N$ baja & no cambia \\
   $L$ (datos) & información disponible & no cambia por sí solo & $f_s/L$ baja \\
-  Ventana $w[n]$ & forma de $W(f)$ & no cambia & rect.\ $\approx f_s/L$, Hann $\approx 2f_s/L$ \\
   \bottomrule
 \end{tabularx}
 \end{center}
@@ -795,7 +756,7 @@ los tonos se resuelven (si hay valle por debajo de $-3\ \text{dB}$ en el punto m
   \item Muestrear en frecuencia repite la señal cada $N$; con $N \ge L$ no hay aliasing
         temporal.
   \item La resolución es $\approx f_s/L$: la fija el tiempo de observación, no $N$.
-  \item La fuga es de la ventana, no de la rejilla; la rejilla solo decide si se ve.
+  \item La forma del espectro la fija $L$; la rejilla solo decide qué puntos de esa curva vemos.
 \end{enumerate}
 
 % =====================================================================
@@ -807,12 +768,12 @@ los tonos se resuelven (si hay valle por debajo de $-3\ \text{dB}$ en el punto m
 \textbf{Manejo de la presentación.} Abre \texttt{index.html} con doble clic (funciona sin
 internet). Las flechas o la barra espaciadora avanzan; cada \clic\ de este guion es una
 pulsación. La tecla \textbf{S} abre la ventana del orador, con notas y el tiempo
-transcurrido. Los videos (diapositivas 6, 11 y 21) arrancan solos al llegar; si no, pulsa
+transcurrido. Los videos (diapositivas 6, 11 y 22) arrancan solos al llegar; si no, pulsa
 \emph{play} en el video.
 
 \textbf{Tiempo.} El guion suma unos 38 minutos. Si vas corto, abrevia en este orden:
-la deducción (diap.~9: di solo la idea), la interpolación (diap.~20), la convolución con la
-DFT (diap.~13) y la demo (diap.~25: haz solo el primer paso).
+la deducción (diap.~9: di solo la idea), la interpolación (diap.~21), la convolución con la
+DFT (diap.~14) y la demo (diap.~27: haz solo el primer paso).
 
 \textbf{Estilo.} Lo que está entre «comillas» es una propuesta de lo que puedes decir: dilo con
 tus palabras. Antes de leer una fórmula, di primero qué significa.
@@ -837,7 +798,7 @@ estar en hercios, con $f_s$ la frecuencia de muestreo.»
 \decir \clic\ «Primero, muestrear la DTFT en frecuencias $f_k = k f_s/N$.» \clic\ «Segundo,
 entender la dualidad: muestrear en frecuencia hace periódica la señal en el tiempo.»
 \clic\ «Tercero, y es lo más importante, distinguir el espaciado de la rejilla de la
-resolución.» \clic\ «Cuarto, reconocer la fuga espectral.» \clic\ «Y quinto, saber qué hace
+resolución.» \clic\ «Cuarto, reconocer los artefactos de la rejilla: el tono en un bin y el scalloping.» \clic\ «Y quinto, saber qué hace
 y qué no hace el zero-padding.»
 
 \pasar «Para eso recordemos qué es la DTFT.»
@@ -866,8 +827,8 @@ para no perder información?» \clic\ «¿Puedo ver más detalle sin medir más 
 \clic\ «¿Qué parte de lo que veo es real y qué parte es un artefacto de la rejilla? Las
 vamos a ir respondiendo.»
 
-\hacer Déjalas abiertas. Se responden en las diapositivas 10 y 12 (pregunta 1), 14 a 24
-(pregunta 2) y 17 (pregunta 3).
+\hacer Déjalas abiertas. Se responden en las diapositivas 10, 12 y 13 (pregunta 1), 15
+a 26 (pregunta 2) y 18 (pregunta 3).
 
 \pasar «Veamos qué significa muestrear la DTFT.»
 \end{guion}
@@ -966,25 +927,44 @@ que hicimos fue muestrear en frecuencia.»
 \end{guion}
 
 % ---- 12 ----
-\begin{guion}{12}{Ejemplo: muestrear la DTFT de $x = \{1,2,3,2,1\}$}{2 min}
-\pantalla La fórmula de $X(f)$, una tabla de cuatro filas (aparecen una a una) y dos puntos.
+\begin{guion}{12}{Ejemplo 1: $x = \{1,2,3,2,1\}$ y su DTFT}{1 min}
+\pantalla A la izquierda, la señal y su $|X(f)|$. A la derecha, tres puntos con la fórmula y
+una pregunta.
 
-\decir «Esta señal es $\{1,1,1\}$ convolucionada consigo misma, así que su DTFT es un
-cuadrado y se anula en $f_s/3$ y $2f_s/3$.» \clic\ «Con $N = 8$, la IDFT da la señal
-seguida de tres ceros: eso es el zero-padding.» \clic\ «Con $N = 5 = L$, la señal exacta.»
-\clic\ «Con $N = 4$, la primera muestra sale $2$: es $x[0] + x[4]$, aliasing temporal.»
-\clic\ «Con $N = 3$ sale todo $3$: una constante.» \clic\ «Con $N = 4$ las muestras de
-$X(f)$ son $\{9, -1, 1, -1\}$, las mismas que da la señal $\{2,2,3,2\}$: con cuatro
-muestras no podemos distinguirlas.» \clic\ «Y con $N = 3$ la rejilla cae justo en los ceros
-de $X(f)$: solo ve $\{9, 0, 0\}$, el espectro de una constante.»
+\decir «Hagamos todo esto con una señal de cinco muestras, $\{1,2,3,2,1\}$.» \clic\ «Es
+$\{1,1,1\}$ convolucionada consigo misma, así que su DTFT es la de $\{1,1,1\}$ al
+cuadrado.» \clic\ «Esta es la fórmula.» \clic\ «En $f = 0$ vale la suma de las muestras,
+$9$.» \clic\ «Y se anula dos veces en $f_s/3$ y $2f_s/3$: ahí el coseno vale
+$-\tfrac12$.» \clic\ «Pregunta: ¿cuántas muestras de esta curva necesito para recuperar
+la señal?» (Deja que respondan: la teoría dice $N \ge L = 5$.)
 
-\hacer Si te preguntan cómo salen $\{9,-1,1,-1\}$, usa el ejemplo A de la Parte III.
-
-\pasar «Esta misma periodización aparece cuando filtramos con la FFT.»
+\pasar «Probemos con cuatro valores de $N$.»
 \end{guion}
 
 % ---- 13 ----
-\begin{guion}{13}{Aplicación: convolución con la DFT}{1,5 min}
+\begin{guion}{13}{Ejemplo 1: muestrear con $N = 8, 5, 4, 3$}{1,5 min}
+\pantalla Cuatro columnas, una por $N$, que aparecen una a una. Arriba de cada columna,
+$|X(f)|$ y sus $N$ muestras; abajo, la IDFT en barras. La parte blanca de cada barra es $x[n]$
+y la parte guinda es lo que suman las réplicas.
+
+\decir «Arriba vemos la curva y dónde la muestreamos; abajo, qué señal devuelve la IDFT.»
+\clic\ «Con $N = 8$, ocho muestras: la IDFT da la señal
+seguida de tres ceros. Eso es el zero-padding.» \clic\ «Con $N = 5 = L$, la señal exacta.»
+\clic\ «Con $N = 4$ aparece guinda en la primera barra: vale $2 = x[0] + x[4]$. La réplica se
+sumó encima: aliasing temporal.» \clic\ «Con $N = 3$, miren arriba: dos muestras caen justo
+en los ceros de $X(f)$. La rejilla solo ve $\{9, 0, 0\}$, que es el espectro de una
+constante, y la IDFT da $3, 3, 3$.» \clic\ «Y con $N = 4$ las muestras son
+$\{9, -1, 1, -1\}$, las mismas que da la señal $\{2,2,3,2\}$: con cuatro muestras no
+podemos distinguirlas.»
+
+\hacer Señala con el cursor la parte guinda de las barras: es la idea de toda la diapositiva.
+Si te preguntan cómo salen $\{9,-1,1,-1\}$, usa el ejemplo A de la Parte III.
+
+\pasar «Esta misma periodización aparece cuando filtramos multiplicando DFT.»
+\end{guion}
+
+% ---- 14 ----
+\begin{guion}{14}{Aplicación: convolución con la DFT}{1,5 min}
 \pantalla La idea, una fórmula y tres puntos.
 
 \decir «Si filtramos $x$ con $h$, el resultado $y$ mide $L + M - 1$.» \clic\ «Multiplicar
@@ -994,11 +974,13 @@ $y$.» \clic\ «Para que sea igual a la convolución normal, necesitamos $N \ge 
 rellenamos con ceros.» \clic\ «Por ejemplo, con $L = M = 32$ necesitamos $N \ge 63$ y
 usamos $64$.»
 
+\hacer No entres en cómo se calcula rápido ni en overlap-add: eso es del tema 10.
+
 \pasar «Pasamos a la segunda pregunta: el detalle espectral.»
 \end{guion}
 
-% ---- 14 ----
-\begin{guion}{14}{Espaciado de rejilla $\neq$ resolución}{1,5 min}
+% ---- 15 ----
+\begin{guion}{15}{Espaciado de rejilla $\neq$ resolución}{1,5 min}
 \pantalla Dos tarjetas y una conclusión. \textbf{Es la diapositiva más importante.}
 
 \decir \clic\ «El espaciado de la rejilla es $f_s/N$: depende de $N$ y lo controlamos con
@@ -1010,64 +992,67 @@ $L$ es el enfoque. Más píxeles no enfocan una foto movida.»
 \hacer Di despacio la diferencia. Recuerda: $\Delta f$ es el espaciado y $\Delta$ es la
 separación entre tonos.
 
-\pasar «¿Por qué la resolución depende de $L$? Porque observar $L$ muestras es enventanar.»
-\end{guion}
-
-% ---- 15 ----
-\begin{guion}{15}{Observar $L$ muestras es enventanar}{1,5 min}
-\pantalla Definición de la ventana, la convolución en frecuencia y tres puntos.
-
-\decir «Solo vemos un tramo de la señal completa: es como multiplicarla por una ventana que vale $1$
-en las $L$ muestras y $0$ fuera.» \clic\ «Producto en el tiempo es convolución en
-frecuencia.» \clic\ «Entonces, cada tono se convierte en una copia del espectro de la
-ventana, centrada en su frecuencia.» \clic\ «Por eso la forma de lo que vemos la decide la
-ventana, es decir $L$, y no $N$.»
-
-\hacer Aclara la notación: solo aquí $x[n]$ es la señal completa; en el resto del tema
-$x[n]$ ya son las $L$ muestras observadas.
-
-\pasar «¿Cómo es ese espectro de la ventana?»
+\pasar «¿Por qué la resolución depende de $L$? Veamos qué pasa al observar solo $L$ muestras.»
 \end{guion}
 
 % ---- 16 ----
-\begin{guion}{16}{Ventana rectangular: de dónde sale $f_s/L$}{2 min}
-\pantalla El núcleo de Dirichlet y cuatro puntos.
+\begin{guion}{16}{Ver $L$ muestras $=$ ventana rectangular}{1 min}
+\pantalla A la izquierda, $w[n]$ y $|W(f)|$ con el lóbulo principal sombreado. A la derecha,
+la fórmula y tres puntos.
 
-\decir «El espectro de la ventana rectangular es este cociente de senos, el núcleo de
-Dirichlet.» \clic\ «Se anula por primera vez en $\pm f_s/L$, así que su lóbulo principal
-mide $2f_s/L$.» \clic\ «A los lados tiene lóbulos laterales; el primero está $13\ \text{dB}$
-por debajo.» \clic\ «Criterio de Rayleigh: dos tonos se separan cuando el pico de uno cae en
-el primer nulo del otro, o sea con $\Delta \approx f_s/L$.» \clic\ «Con nuestro ejemplo,
-$1000/32 = 31{,}25\ \text{Hz}$.» \clic\ «Es una regla aproximada: también influyen las
-amplitudes y la fase de los tonos.»
+\decir «Ver solo $L$ muestras es como usar una ventana que vale $1$ en esas muestras y $0$
+fuera: es la gráfica de arriba. Su espectro es este cociente de senos, el núcleo de
+Dirichlet: la gráfica de abajo.» \clic\ «Cada tono se ve como una copia de esta curva
+centrada en su frecuencia.» \clic\ «Se anula por primera vez en $\pm f_s/L$, así que el
+lóbulo sombreado mide $2f_s/L$: con nuestros números, $62{,}5\ \text{Hz}$.» \clic\ «Con más
+$L$ el lóbulo se estrecha. Con más $N$, no cambia.»
 
-\pasar «Antes del ejemplo con dos tonos, un efecto que confunde mucho: la fuga.»
+\hacer No expliques los lóbulos laterales ni la convolución en frecuencia: son del tema 9.
+
+\pasar «¿Y cuándo se distinguen dos de estos lóbulos?»
 \end{guion}
 
 % ---- 17 ----
-\begin{guion}{17}{Fuga espectral y el tono que «cae en un bin»}{1,5 min}
+\begin{guion}{17}{Criterio de Rayleigh: de dónde sale $f_s/L$}{1,5 min}
+\pantalla Dos lóbulos (blanco y guinda) separados $f_s/L$; tres puntos y una nota.
+
+\decir «Aquí hay dos tonos, cada uno con su lóbulo.» \clic\ «El criterio de Rayleigh dice
+que se separan cuando el pico de uno cae sobre el primer nulo del otro: miren el punto
+guinda, justo encima del nulo de la curva blanca.» \clic\ «Eso pasa cuando la separación es
+$f_s/L$.» \clic\ «Con nuestro ejemplo, $1000/32 = 31{,}25\ \text{Hz}$.» \clic\ «Es una regla
+aproximada. Por qué truncar produce esta forma y qué pasa con otras ventanas lo verán en el
+tema 9.»
+
+\pasar «Antes del ejemplo con dos tonos, un efecto de la rejilla que confunde mucho.»
+\end{guion}
+
+% ---- 18 ----
+\begin{guion}{18}{El tono que «cae en un bin» y el scalloping}{1,5 min}
 \pantalla Figura con dos casos a la izquierda; cuatro puntos a la derecha.
 
-\decir «En la figura hay un solo tono, con $N = L = 32$.» \clic\ «Fuga espectral: los
-lóbulos laterales reparten la energía del tono por todo el eje; un tono fuerte puede tapar a
-uno débil.» \clic\ «Arriba, el tono cae justo en un bin, $250\ \text{Hz}$: las demás
-muestras caen en los nulos y la DFT muestra una sola raya. La fuga está en la curva, pero la
-rejilla no la ve.» \clic\ «Abajo, a medio bin: la fuga aparece en todos los bins y el pico
-baja $3{,}9\ \text{dB}$; a eso se le llama scalloping.» \clic\ «Respuesta a la pregunta 3:
-lo real es la curva $X(f)$; lo que depende de la rejilla es dónde caen las muestras.»
+\decir «En la figura hay un solo tono, con $N = L = 32$.» \clic\ «Arriba, el tono cae justo
+en un bin, $250\ \text{Hz}$: las demás muestras caen en los nulos y la DFT muestra una sola
+raya.» \clic\ «Abajo, a medio bin: aparecen valores en todos los bins y el pico baja
+$3{,}9\ \text{dB}$; a eso se le llama scalloping.» \clic\ «Esos valores vienen de los
+lóbulos laterales: es la fuga espectral, que les explicará el siguiente grupo.»
+\clic\ «Respuesta a la pregunta 3: lo real es la curva $X(f)$; lo que depende de la rejilla
+es dónde caen las muestras.»
 
 \pasar «Ahora sí, dos tonos.»
 \end{guion}
 
-% ---- 18 ----
-\begin{guion}{18}{Ejemplo: dos tonos, $L = 32$, $f_s = 1000$ Hz}{1,5 min}
-\pantalla La señal y una tabla de dos filas.
+% ---- 19 ----
+\begin{guion}{19}{Ejemplo: dos tonos, $L = 32$, $f_s = 1000$ Hz}{1,5 min}
+\pantalla La señal y dos gráficas que aparecen una a una. Línea discontinua: cada tono por
+separado. Línea continua: lo que vemos, la suma. Punto guinda: el punto medio entre los tonos.
 
 \decir «Tomamos un tono de $300\ \text{Hz}$ y otro un poco más arriba. El umbral es
 $f_s/L = 31{,}25\ \text{Hz}$.» \clic\ «Con $20\ \text{Hz}$ de separación, menos que el
-umbral, en el punto medio la curva está en su máximo: no hay valle, se ven como un solo
-tono.» \clic\ «Con $50\ \text{Hz}$, más que el umbral, el punto medio baja a $0{,}31$, unos
-$-10\ \text{dB}$: hay valle, se resuelven.»
+umbral: cada tono aporta su lóbulo, en discontinuo, pero están tan juntos que su suma es una
+sola joroba. En el punto medio la curva está en su máximo, $1{,}00$: se ven como un solo
+tono.» \clic\ «Con $50\ \text{Hz}$, más que el umbral, los lóbulos se apartan y el punto
+medio baja a $0{,}31$, unos $-10\ \text{dB}$: hay valle, se resuelven.» \clic\ «La regla:
+cada lóbulo mide $2f_s/L$; si los tonos están a menos de $f_s/L$, vemos un solo pico.»
 
 \hacer Si preguntan por qué $300$ y no $500\ \text{Hz}$: $500$ es $f_s/2$, y ahí el tono y
 su imagen negativa coinciden, lo que duplica el pico y confunde el ejemplo.
@@ -1075,8 +1060,8 @@ su imagen negativa coinciden, lo que duplica el pico y confunde el ejemplo.
 \pasar «¿Y si agregamos ceros? ¿Se separarían los de $20\ \text{Hz}$?»
 \end{guion}
 
-% ---- 19 ----
-\begin{guion}{19}{Zero-padding}{1 min}
+% ---- 20 ----
+\begin{guion}{20}{Zero-padding}{1 min}
 \pantalla La definición y cuatro puntos.
 
 \decir «Zero-padding es añadir ceros al final de la señal antes de la FFT.» \clic\ «Se
@@ -1088,8 +1073,8 @@ un cambio de cómo la miramos.» \clic\ «Fíjense que es la misma $x_N[n]$ de l
 \pasar «Con $N \ge L$, de hecho, podemos reconstruir la curva entera.»
 \end{guion}
 
-% ---- 20 ----
-\begin{guion}{20}{Interpolación espectral}{1 min}
+% ---- 21 ----
+\begin{guion}{21}{Interpolación espectral}{1 min}
 \pantalla Una fórmula larga.
 
 \decir «No hace falta memorizarla. Lo que dice es que con $N \ge L$ la curva se reconstruye
@@ -1100,8 +1085,8 @@ interpolación en más puntos.»
 \pasar «Veamos cómo se llena la curva.»
 \end{guion}
 
-% ---- 21 ----
-\begin{guion}{21}{Video: la DFT se «llena» hacia la DTFT}{1 min}
+% ---- 22 ----
+\begin{guion}{22}{Video: la DFT se «llena» hacia la DTFT}{1 min}
 \pantalla Video: tonos de $300$ y $350\ \text{Hz}$, $L = 32$, con $N = L, 2L, 4L, 16L$.
 
 \decir «Mismo $L$, cada vez más puntos. Pregunta: ¿cambió la curva? ¿Aparece algún detalle
@@ -1110,14 +1095,14 @@ nuevo?» (Deja que respondan.) «La curva es la misma en los cuatro casos.»
 \pasar «Entonces, ¿qué no hace el zero-padding?»
 \end{guion}
 
-% ---- 22 ----
-\begin{guion}{22}{Lo que el zero-padding \emph{no} hace}{1 min}
-\pantalla Figura con cuatro paneles; tres puntos.
+% ---- 23 ----
+\begin{guion}{23}{Lo que el zero-padding \emph{no} hace}{1 min}
+\pantalla Figura con cuatro paneles; cuatro puntos.
 
 \decir \clic\ «No aumenta la resolución: sigue siendo $f_s/L$.» \clic\ «No añade
 información: los dos tonos de $20\ \text{Hz}$ siguen fundidos aunque $N$ sea enorme, porque
 la curva tiene un solo pico.» \clic\ «Es un error común pensar que más ceros es más detalle
-real.»
+real.» \clic\ «Más resolución solo se consigue observando más tiempo, con más $L$.»
 
 \hacer Si hay tiempo, señala el primer panel ($N = L$): los puntos no dejan ver el valle entre
 $300$ y $350\ \text{Hz}$, que sí está en la curva. El zero-padding lo \emph{revela}, pero
@@ -1126,21 +1111,21 @@ no lo \emph{crea}.
 \pasar «Pero sí sirve para varias cosas.»
 \end{guion}
 
-% ---- 23 ----
-\begin{guion}{23}{Lo que el zero-padding \emph{sí} hace}{1,5 min}
+% ---- 24 ----
+\begin{guion}{24}{Lo que el zero-padding \emph{sí} hace}{1,5 min}
 \pantalla Cinco puntos.
 
 \decir \clic\ «Localiza mejor los picos: el error de posición es como mucho media rejilla,
 $f_s/(2N)$.» \clic\ «Reduce el scalloping: un tono a medio bin pierde $3{,}9\ \text{dB}$
 sin padding y solo $0{,}2$ con $N = 4L$.» \clic\ «Da gráficas suaves, sin efecto peine.»
 \clic\ «Permite evaluar la curva en cualquier frecuencia.» \clic\ «Y permite elegir $N$
-potencia de 2, que hace más rápida la FFT.»
+potencia de 2, lo que conviene a la FFT, que verán en el tema 10.»
 
 \pasar «Veamos el primer punto con un ejemplo concreto.»
 \end{guion}
 
-% ---- 24 ----
-\begin{guion}{24}{Ejemplo: leer la frecuencia de un tono}{2 min}
+% ---- 25 ----
+\begin{guion}{25}{Ejemplo 2: leer la frecuencia de un tono}{1,5 min}
 \pantalla Figura (arriba $N = 32$, abajo $N = 512$) y tabla de tres filas.
 
 \decir «Un tono de $330\ \text{Hz}$ con $32$ muestras. Queremos saber su frecuencia mirando
@@ -1149,62 +1134,62 @@ máximo cae en $343{,}75$, casi $14\ \text{Hz}$ de error, y además pierde $3\ \
 \clic\ «Con $N = 128$, el error baja a menos de $2\ \text{Hz}$.» \clic\ «Con $N = 512$,
 menos de una décima.» \clic\ «El error nunca pasa de media rejilla, $f_s/(2N)$, y el
 scalloping casi desaparece.» \clic\ «Si queremos error menor que $1\ \text{Hz}$:
-$f_s/(2N) \le 1$, o sea $N \ge 500$, y usamos $512$.» \clic\ «Pero la resolución sigue
-siendo $31{,}25\ \text{Hz}$: un segundo tono en $350\ \text{Hz}$ seguiría fundido con este.»
+$f_s/(2N) \le 1$, o sea $N \ge 500$, y usamos $512$.»
 
-\hacer Señala en la figura que la curva es la misma arriba y abajo; solo cambian los puntos.
+\hacer En la figura de arriba, la flecha gris es el espaciado $\Delta f$ y la flecha guinda
+es el error: el máximo de las muestras cae en el bin más cercano, no en $330$. Señala que la
+curva es la misma arriba y abajo; solo cambian los puntos.
+
+\pasar «Con $N = 512$ leemos muy bien un tono. ¿Y si hubiera otro al lado?»
+\end{guion}
+
+% ---- 26 ----
+\begin{guion}{26}{Ejemplo 2: ¿y si hay otro tono en 350 Hz?}{1 min}
+\pantalla La señal con dos tonos, dos gráficas con el mismo $N = 512$ y dos tarjetas.
+
+\decir «Añadimos un tono en $350\ \text{Hz}$, a solo $20\ \text{Hz}$ del primero, y dejamos
+el mismo zero-padding, $N = 512$.» \clic\ «A la izquierda, con nuestras $32$ muestras: los
+puntos son densísimos, pero la curva tiene un solo pico; ningún zero-padding los separa,
+porque $f_s/L = 31{,}25$ es mayor que $20$. A la derecha, con $128$ muestras, $f_s/L$ baja a
+$7{,}8\ \text{Hz}$ y aparecen los dos.» \clic\ «Esta es la idea del tema en una frase: para
+leer dónde está un tono, más $N$; para separar dos tonos, más $L$.»
+
+\hacer Es la respuesta a la pregunta 2 de la diapositiva 4. Si quieres, dilo así.
 
 \pasar «Ahora juguemos con todo esto en vivo.»
 \end{guion}
 
-% ---- 25 ----
-\begin{guion}{25}{Demo: mueve $L$, $N$, $\Delta$ y la ventana}{2,5 min}
-\pantalla Gráfica (curva blanca = DTFT, puntos guinda = $X[k]$) y cinco controles.
+% ---- 27 ----
+\begin{guion}{27}{Demo: mueve $L$, $N$ y $\Delta$}{2,5 min}
+\pantalla Gráfica (curva blanca = DTFT, puntos guinda = $X[k]$) y cuatro controles.
 
 \hacer Arrastra los controles con el ratón; mientras estés sobre uno, las flechas del teclado
 no cambian de diapositiva. Tres pasos:
 \begin{enumerate}[leftmargin=1.4em]
   \item Pon $\Delta = 20\ \text{Hz}$ y zero-padding $\times1$; luego sube a $\times16$.
         Di: «La forma no cambia; siguen fundidos.»
-  \item Pon $\Delta = 50\ \text{Hz}$ con ventana rectangular y baja $L$ de $32$ a $8$: en
+  \item Pon $\Delta = 50\ \text{Hz}$ y baja $L$ de $32$ a $8$: en
         $L = 8$ se funden. Di: «Con menos datos, peor resolución: ahora $f_s/L = 125\ \text{Hz}$,
-        más que los $50$ de separación.»
-  \item Cambia a Hann con $L = 32$ y $\Delta = 50$. Di: «El lóbulo se ensancha: Hann pierde
-        resolución, pero tiene mucha menos fuga.»
+        más que los $50$ de separación.» (En $L = 16$ todavía dice «resueltos», aunque
+        $f_s/L = 62{,}5\ \text{Hz}$: la regla es aproximada.)
+  \item Pon $\Delta = 20\ \text{Hz}$ y sube $L$ hasta que aparezca el valle. Di: «La única
+        forma de separarlos es observar más tiempo.»
 \end{enumerate}
 
 \decir Lee en voz alta la línea de abajo: espaciado $\Delta f$, resolución y si están
 resueltos.
 
-\pasar «Esto nos lleva a la pregunta final: ¿cómo mejorar la resolución de verdad?»
-\end{guion}
-
-% ---- 26 ----
-\begin{guion}{26}{¿Cómo aumentar la resolución de verdad?}{1,5 min}
-\pantalla Dos puntos, una tabla y un comentario.
-
-\decir \clic\ «Observando más tiempo: más $L$.» \clic\ «O eligiendo la ventana, que es un
-compromiso entre lóbulo principal y lóbulos laterales.» \clic\ «La rectangular tiene el
-lóbulo más estrecho, $2f_s/L$, pero laterales altos, $-13\ \text{dB}$. Hann tiene el doble
-de ancho y laterales de $-31\ \text{dB}$.» \clic\ «Con los tonos a $50\ \text{Hz}$, la
-rectangular los separa con $-10\ \text{dB}$ y Hann los funde; Hann necesita unos
-$75\ \text{Hz}$.»
-
-\hacer Si preguntan cuál usar: rectangular para dos tonos cercanos de amplitud parecida;
-Hann si hay un tono fuerte y uno débil.
-
 \pasar «Resumamos.»
 \end{guion}
 
-% ---- 27 ----
-\begin{guion}{27}{Resumen}{1 min}
-\pantalla Tabla de tres filas e ideas clave.
+% ---- 28 ----
+\begin{guion}{28}{Resumen}{1 min}
+\pantalla Tabla de dos filas e ideas clave.
 
 \decir «$N$ controla cuántos puntos vemos: la gráfica se suaviza, la resolución no cambia.
-$L$ es la información: más $L$, más detalle real. La ventana decide la forma: Hann tiene
-menos fuga y el lóbulo más ancho.» \clic\ «Cuatro ideas para llevarse: la FFT da muestras
-en $k f_s/N$; $N \ge L$ evita el aliasing temporal; la resolución es $f_s/L$; y la fuga es
-de la ventana, no de la rejilla.»
+$L$ es la información: más $L$, más detalle real.» \clic\ «Cuatro ideas para llevarse: la FFT
+da muestras en $k f_s/N$; $N \ge L$ evita el aliasing temporal; la resolución es $f_s/L$; y
+la forma del espectro la fija $L$, no $N$.»
 
 \hacer Si sobra tiempo, vuelve a las tres preguntas de la diapositiva 4 y respóndelas en
 una frase cada una.
@@ -1212,8 +1197,8 @@ una frase cada una.
 \pasar «Les dejamos unos ejercicios.»
 \end{guion}
 
-% ---- 28 ----
-\begin{guion}{28}{Ejercicios de repaso}{1,5 min}
+% ---- 29 ----
+\begin{guion}{29}{Ejercicios de repaso}{1,5 min}
 \pantalla Cuatro ejercicios y un recuadro de respaldo con $\omega$.
 
 \decir Lee cada ejercicio (\clic\ uno por uno) y da 10--20 segundos para pensar. Puedes
@@ -1223,7 +1208,8 @@ muestra la equivalencia con $\omega$, por si alguien usa esa notación.
 
 \hacer Las soluciones completas están en la Parte III.
 
-\pasar «Gracias. ¿Preguntas?»
+\pasar «Gracias. ¿Preguntas?» Y, si toca, da paso al grupo del tema 9: «Ellos les
+explicarán la fuga espectral y las ventanas.»
 \end{guion}
 
 % =====================================================================
@@ -1233,7 +1219,7 @@ muestra la equivalencia con $\omega$, por si alguien usa esa notación.
 
 \section{Ejemplos de la presentación}
 
-\subsection*{Ejemplo A (diapositiva 12): muestrear la DTFT de $x = \{1, 2, 3, 2, 1\}$}
+\subsection*{Ejemplo A (diapositivas 12 y 13): muestrear la DTFT de $x = \{1, 2, 3, 2, 1\}$}
 
 \textbf{Paso 1. La DTFT.} Como vimos en la sección~\ref{sec:dtft}, con $\theta = 2\pi f/f_s$,
 \[
@@ -1287,7 +1273,7 @@ $X(f)$ y la señal es indistinguible de una constante. Con $N \ge L$ no hay ambi
 \end{idea}
 
 \needspace{16\baselineskip}
-\subsection*{Ejemplo B (diapositiva 18): dos tonos con $L = 32$}
+\subsection*{Ejemplo B (diapositiva 19): dos tonos con $L = 32$}
 
 Señal: $x[n] = \cos(2\pi\cdot 300\,n/f_s) + \cos(2\pi f_2\,n/f_s)$, $n = 0,\dots,31$,
 $f_s = 1000\ \text{Hz}$.
@@ -1305,7 +1291,7 @@ $f_s = 1000\ \text{Hz}$.
 Los valores se midieron sobre la DTFT (FFT de 4096 puntos), normalizada a su máximo
 (figura~\ref{fig:dostonos}).
 
-\subsection*{Ejemplo C (diapositiva 24): leer la frecuencia de un tono de 330 Hz}
+\subsection*{Ejemplo C (diapositivas 25 y 26): leer la frecuencia de un tono de 330 Hz}
 
 Señal: $x[n] = \cos(2\pi\cdot 330\,n/f_s)$, $L = 32$, $f_s = 1000\ \text{Hz}$, ventana
 rectangular. Buscamos el bin con mayor $|X[k]|$ (figura~\ref{fig:tono}).
@@ -1330,7 +1316,9 @@ rectangular. Buscamos el bin con mayor $|X[k]|$ (figura~\ref{fig:tono}).
         N \ge 500$. La potencia de 2 siguiente es $N = 512$.
   \item \textbf{Lo que no mejora.} La resolución sigue siendo $f_s/L = 31{,}25\ \text{Hz}$.
         Si se añade un tono a $350\ \text{Hz}$ ($\Delta = 20\ \text{Hz}$), con $N = 512$ se ve
-        un solo máximo.
+        un solo máximo (el punto medio queda en $0{,}99$ del máximo). Con $L = 128$
+        ($f_s/L = 7{,}8\ \text{Hz}$) y el mismo $N$, el punto medio baja a $0{,}26$ y se ven dos
+        picos: separar tonos lo arregla $L$, no $N$.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -1347,7 +1335,7 @@ propia curva $X(f)$ está en $329{,}89\ \text{Hz}$ y no exactamente en $330$, po
 de la imagen en $-330\ \text{Hz}$ lo desplaza un poco. La cota $\Delta f/2$ se refiere a ese
 máximo.
 
-\section{Ejercicios de la diapositiva 28}
+\section{Ejercicios de la diapositiva 29}
 
 \subsection*{Ejercicio 1}
 \emph{$f_s = 8000\ \text{Hz}$, $L = 256$. ¿Cuál es $\Delta f$ con $N = 256$? ¿Y con
@@ -1387,7 +1375,7 @@ resuelven? ¿Ayuda un zero-padding a $N = 4096$?}
 \end{enumerate}
 
 \subsection*{Ejercicio 4}
-\emph{Se filtra $x$ ($L = 100$) con $h$ ($M = 29$) usando la FFT. ¿Qué $N$ mínimo evita la
+\emph{Se filtra $x$ ($L = 100$) con $h$ ($M = 29$) multiplicando DFT. ¿Qué $N$ mínimo evita la
 convolución circular?}
 
 La salida mide $L + M - 1 = 100 + 29 - 1 = 128$ muestras, así que $N \ge 128$. Además $128 =
@@ -1415,9 +1403,9 @@ $\Delta f = 31{,}25\ \text{Hz}$, que equivale a $\Delta\omega = 2\pi/256$ rad/mu
   Frecuencias negativas & bin $k > N/2$ $\to$ $f_k - f_s$ \\
   Dualidad & $\text{IDFT}_N\{X[k]\} = \sum_r x[n + rN]$ \\
   Sin aliasing temporal & $N \ge L$ \\
-  Convolución con la FFT & $N \ge L + M - 1$ \\
-  Ventana rectangular & $|W(f)| = |\sin(\pi L f/f_s)/\sin(\pi f/f_s)|$; nulos en $m f_s/L$; lateral $-13\ \text{dB}$ \\
-  Resolución & rectangular $\approx f_s/L$; Hann $\approx 2f_s/L$ (lateral $-31\ \text{dB}$) \\
+  Convolución con la DFT & $N \ge L + M - 1$ \\
+  Ventana rectangular & $|W(f)| = |\sin(\pi L f/f_s)/\sin(\pi f/f_s)|$; nulos en $m f_s/L$ \\
+  Resolución & $\approx f_s/L$ (ventana rectangular) \\
   Error de lectura de un pico & $\le \Delta f/2 = f_s/(2N)$ \\
   Scalloping (rect., medio bin) & $-3{,}9\ \text{dB}$ con $N = L$; $-0{,}22\ \text{dB}$ con $N = 4L$ \\
   \bottomrule
@@ -1429,7 +1417,6 @@ $\Delta f = 31{,}25\ \text{Hz}$, que equivale a $\Delta\omega = 2\pi/256$ rad/mu
   \item $f_s/L = 31{,}25\ \text{Hz}$; lóbulo principal rectangular $62{,}5\ \text{Hz}$.
   \item Dos tonos ($300\ \text{Hz}$ + $f_2$), rectangular: $\Delta = 20$ no ($1{,}00$);
         $\Delta = 50$ sí ($0{,}31 = -10\ \text{dB}$).
-  \item Hann: $\Delta = 50$ no ($-0{,}3\ \text{dB}$); $\Delta = 80$ sí ($-6{,}4\ \text{dB}$).
   \item Tono de $330\ \text{Hz}$: máximo en $343{,}75$ ($N = 32$), $328{,}13$ ($N = 128$),
         $330{,}08\ \text{Hz}$ ($N = 512$).
   \item $\{1,2,3,2,1\}$: $N = 4 \to \{2,2,3,2\}$; $N = 3 \to \{3,3,3\}$; $N \ge 5 \to x$.

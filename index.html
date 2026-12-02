@@ -283,16 +283,20 @@
   <!-- 20. Zero-padding definición -->
   <section>
     <h2>Zero-padding</h2>
-    <div class="formula">
+    <div class="formula small">
       \[ x_N[n] = \begin{cases} x[n], & 0 \le n \le L-1 \\ 0, & L \le n \le N-1 \end{cases} \qquad N \ge L \]
     </div>
-    <ul>
-      <li class="fragment">Se añaden \(N - L\) ceros al final de la señal</li>
-      <li class="fragment">La señal y su DTFT <strong>no cambian</strong></li>
-      <li class="fragment">Solo cambia la rejilla donde se muestrea: \(X[k] = X(k f_s / N)\)</li>
-      <li class="fragment">Es la \(x_N[n]\) de la diapositiva 10: con \(N \ge L\), un periodo de la señal repetida</li>
-    </ul>
-    <aside class="notes">Subrayar: el zero-padding no es un cambio de la señal, es un cambio del muestreo de la DTFT. Es el mismo símbolo x_N[n] de las diapositivas 8 a 10: con N ≥ L las réplicas no se solapan, y un periodo de la señal repetida es justo x[n] seguida de N − L ceros.</aside>
+    <div class="two-col">
+      <ul class="dense">
+        <li class="fragment"><strong>\(x\):</strong> pasa de \(L\) a \(N\) muestras (\(N - L\) ceros); los datos siguen siendo \(L\)</li>
+        <li class="fragment"><strong>\(X(f)\):</strong> <strong>no cambia</strong>; los ceros no suman nada</li>
+        <li class="fragment"><strong>\(X[k]\):</strong> pasa de \(L\) a \(N\) valores, \(X[k] = X(k f_s/N)\), con \(\Delta f = f_s/N\)</li>
+        <li class="fragment">Con \(N = 2L\): \(k\) pares = muestras de antes; \(k\) impares = puntos nuevos</li>
+        <li class="fragment">Es la \(x_N[n]\) de la diapositiva 10: con \(N \ge L\), un periodo de la señal repetida</li>
+      </ul>
+      <figure class="fragment" data-fragment-index="0"><img src="figs/zp_longitudes.svg" alt="x = 1, 2, 3, 2, 1. Arriba, L = 5 muestras y 5 valores de X[k]. Abajo, con N = 10: 5 datos más 5 ceros y 10 valores de X[k]; los k pares coinciden con los de N = 5 y los impares son nuevos"></figure>
+    </div>
+    <aside class="notes">Subrayar: el zero-padding no es un cambio de la señal, es un cambio del muestreo de la DTFT. Ejemplo de la figura con x = {1,2,3,2,1}: con N = 5, |X[k]| = 9; 2,62; 0,38; 0,38; 2,62. Con N = 10, |X[k]| = 9; 6,85; 2,62; 0,15; 0,38; 1; 0,38; 0,15; 2,62; 6,85: los k pares repiten los valores de N = 5 y los impares son puntos nuevos de la misma curva. La IDFT de 10 puntos devuelve {1,2,3,2,1,0,0,0,0,0}. Es el mismo símbolo x_N[n] de las diapositivas 8 a 10: con N ≥ L las réplicas no se solapan, y un periodo de la señal repetida es justo x[n] seguida de N − L ceros. Valores de figs/make_figs.py.</aside>
   </section>
 
   <!-- 21. Interpolación espectral -->

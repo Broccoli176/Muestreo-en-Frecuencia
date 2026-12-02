@@ -661,6 +661,25 @@ espaciado $\Delta f = f_s/N$ más fino. Y como $N \ge L$, nunca hay aliasing tem
 Por eso $x_N[n]$ es el mismo símbolo de la sección~\ref{sec:dualidad}: con $N \ge L$ las
 réplicas no se solapan, y un periodo de la señal repetida es justo $x[n]$ seguida de ceros.
 
+\textbf{Qué longitudes cambian.} La secuencia pasa de $L$ a $N$ muestras, pero los datos
+reales siguen siendo $L$ (y el tiempo observado, $L/f_s$). La DFT pasa de $L$ a $N$ valores:
+$X[k] = X(k\,f_s/N)$, $k = 0,\dots,N-1$. La curva $X(f)$ es la misma.
+
+\begin{ejemplo}{Ejemplo (diapositiva 20): $x = \{1,2,3,2,1\}$ con $N = 5$ y $N = 10$}
+Con $|X(f)| = [1 + 2\cos(2\pi f/f_s)]^2$:
+\begin{itemize}
+  \item $N = 5$: $x$ tiene $5$ muestras y $X[k]$ tiene $5$ valores,
+        $|X[k]| = 9;\ 2{,}62;\ 0{,}38;\ 0{,}38;\ 2{,}62$.
+  \item $N = 10$: $x_N$ tiene $10$ muestras ($5$ datos y $5$ ceros) y $X[k]$ tiene $10$ valores,
+        $|X[k]| = 9;\ \mathbf{6{,}85};\ 2{,}62;\ \mathbf{0{,}15};\ 0{,}38;\ \mathbf{1};\
+        0{,}38;\ \mathbf{0{,}15};\ 2{,}62;\ \mathbf{6{,}85}$.
+\end{itemize}
+Con $N = 10 = 2L$, los $k$ pares repiten los valores de $N = 5$ (porque $10$ bins de
+$f_s/10$ incluyen los $5$ de $f_s/5$) y los $k$ impares, en negrita, son puntos nuevos de la
+misma curva. En general, si $N = mL$, se cumple $X_N[mk] = X_L[k]$. La IDFT de $10$ puntos
+devuelve $\{1,2,3,2,1,0,0,0,0,0\}$, sin aliasing temporal.
+\end{ejemplo}
+
 \subsection{Interpolación espectral}
 \diap{21}
 
@@ -1061,14 +1080,23 @@ su imagen negativa coinciden, lo que duplica el pico y confunde el ejemplo.
 \end{guion}
 
 % ---- 20 ----
-\begin{guion}{20}{Zero-padding}{1 min}
-\pantalla La definición y cuatro puntos.
+\begin{guion}{20}{Zero-padding}{1,5 min}
+\pantalla La definición arriba; cinco puntos a la izquierda y, a la derecha, el ejemplo
+$\{1,2,3,2,1\}$ con $N = 5$ (fila de arriba) y $N = 10$ (fila de abajo). La figura aparece
+con el primer punto.
 
-\decir «Zero-padding es añadir ceros al final de la señal antes de la FFT.» \clic\ «Se
-añaden $N - L$ ceros.» \clic\ «La señal y su DTFT no cambian: los ceros no suman nada.»
-\clic\ «Solo cambia la rejilla donde muestreamos: más fina. No es un cambio de la señal, es
-un cambio de cómo la miramos.» \clic\ «Fíjense que es la misma $x_N[n]$ de la diapositiva
-10: con $N \ge L$, un periodo de la señal repetida es la señal seguida de ceros.»
+\decir «Zero-padding es añadir ceros al final de la señal antes de la FFT.» \clic\ «La
+secuencia pasa de $L$ a $N$ muestras, pero los datos siguen siendo $L$: en la figura, de $5$
+muestras pasamos a $10$, y las $5$ nuevas son ceros.» \clic\ «La DTFT no cambia: los ceros
+no suman nada. Es la misma curva arriba y abajo.» \clic\ «Lo que sí cambia es la DFT: pasa
+de $L$ a $N$ valores, sobre una rejilla más fina, $f_s/N$.» \clic\ «Miren abajo a la
+derecha: los puntos llenos son los mismos de arriba; los anillos son puntos nuevos de la
+misma curva. No es un cambio de la señal, es un cambio de cómo la miramos.» \clic\
+«Fíjense que es la misma $x_N[n]$ de la diapositiva 10: con $N \ge L$, un periodo de la
+señal repetida es la señal seguida de ceros.»
+
+\hacer Si preguntan por los números: con $N = 5$, $|X[k]| = 9;\ 2{,}62;\ 0{,}38;\ 0{,}38;\
+2{,}62$; con $N = 10$ se intercalan $6{,}85;\ 0{,}15;\ 1;\ 0{,}15;\ 6{,}85$ (sección~\ref{sec:zp}).
 
 \pasar «Con $N \ge L$, de hecho, podemos reconstruir la curva entera.»
 \end{guion}

@@ -439,6 +439,64 @@ def fig_ejemplo1_setup():
     plt.close(fig)
 
 
+def fig_zp_longitudes():
+    """Diap. 20: x = {1,2,3,2,1} con N = 5 y con N = 10 (zero-padding).
+
+    Izquierda: la secuencia (datos en blanco, ceros añadidos en guinda).
+    Derecha: |X(f)| y sus N muestras; con N = 10 los k pares coinciden con N = 5
+    y los k impares (anillos) son muestras nuevas de la misma curva.
+    """
+    x = X_CORTA
+    L5 = len(x)
+    u = np.linspace(0, 1, 600)
+    mag = (1 + 2 * np.cos(2 * np.pi * u)) ** 2
+    fig, ax = plt.subplots(2, 2, figsize=(6.8, 4.5), gridspec_kw={"width_ratios": [1, 1.25]})
+    for fila, N in enumerate((5, 10)):
+        a1, a2 = ax[fila]
+        n = np.arange(N)
+        xv = np.array([x[i] if i < L5 else 0.0 for i in n])
+        a1.vlines(n[:L5], 0, xv[:L5], color=C_DTFT, lw=2)
+        a1.plot(n[:L5], xv[:L5], "o", color=C_DTFT, ms=5)
+        if N > L5:
+            a1.plot(n[L5:], xv[L5:], "o", ms=6, mfc=BG, mec=C_DFT, mew=1.6)
+            a1.text(7, 1.3, f"{N - L5} ceros", ha="center", fontsize=14, color=C_DFT)
+        a1.set_xlim(-0.7, 9.7)
+        a1.set_ylim(-0.3, 3.6)
+        a1.set_xticks(range(10))
+        a1.set_yticks([])
+        a1.tick_params(labelsize=12)
+        a1.spines[["top", "right", "left"]].set_visible(False)
+        titulo = r"$x[n]$: $L = 5$ muestras" if N == L5 else r"$x_N[n]$: $N = 10$ muestras"
+        a1.set_title(titulo, fontsize=14)
+        # Espectro
+        k = np.arange(N)
+        mk = (1 + 2 * np.cos(2 * np.pi * k / N)) ** 2
+        a2.plot(u, mag, color=C_DTFT, lw=1.2)
+        if N == L5:
+            a2.plot(k / N, mk, "o", ms=6, color=C_DFT)
+        else:
+            par = k % 2 == 0
+            a2.plot(k[par] / N, mk[par], "o", ms=6, color=C_DFT, label="las de N = 5")
+            a2.plot(k[~par] / N, mk[~par], "o", ms=7, mfc=BG, mec=C_DFT, mew=1.6, label="nuevas")
+            a2.legend(fontsize=12, frameon=False, loc="upper center")
+        a2.set_xlim(-0.03, 1.03)
+        a2.set_ylim(0, 10.5)
+        a2.set_xticks([0, 0.5, 1])
+        a2.set_xticklabels(["0", r"$f_s/2$", r"$f_s$"], fontsize=12)
+        a2.set_yticks([0, 9])
+        a2.tick_params(labelsize=12)
+        a2.grid(True, color=C_GRID, lw=0.4, alpha=0.5)
+        a2.spines[["top", "right"]].set_visible(False)
+        a2.set_title(rf"$X[k]$: $N = {N}$ valores, $\Delta f = f_s/{N}$", fontsize=14)
+        print(f"Zero-padding x = {{1,2,3,2,1}}, N = {N:2d}: |X[k]| = "
+              + ", ".join(num(v) for v in mk))
+    ax[1][0].set_xlabel("n", fontsize=13)
+    ax[1][1].set_xlabel("f", fontsize=13)
+    fig.tight_layout(h_pad=1.2, w_pad=1.5)
+    fig.savefig(os.path.join(HERE, "zp_longitudes.svg"))
+    plt.close(fig)
+
+
 def fig_ventana_rect():
     """Diap. 16: w[n] (L = 32) y |W(f)| normalizado: nulos en ±fs/L, lóbulo de 2fs/L."""
     fr = FS / L
@@ -603,6 +661,7 @@ if __name__ == "__main__":
     fig_ejemplo1()
     fig_resolucion_padding()
     fig_ventana_rect()
+    fig_zp_longitudes()
     fig_rayleigh()
     fig_dos_tonos()
     print("Figuras escritas en", HERE)

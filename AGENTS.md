@@ -11,7 +11,7 @@ Híbrido: reveal.js (estructura, fórmulas, demo) + manim (3 animaciones en vide
 | `css/theme.css` | Tema propio. Todos los colores son variables en `:root`. |
 | `js/demo.js` | Demo de la diapositiva 27: DTFT de dos tonos sobre canvas, sin dependencias. |
 | `figs/make_figs.py` | Genera las figuras SVG de matplotlib y comprueba numéricamente los ejemplos. |
-| `figs/*.svg` | Salidas de `make_figs.py`. Usadas: `dtft_vs_dft.svg` (diap. 5), `ejemplo1_senal.svg` (diap. 12), `ejemplo1_N8/N5/N4/N3.svg` (diap. 13, una columna por N, aparecen una a una), `ventana_rect.svg` (diap. 16), `rayleigh.svg` (diap. 17), `fuga_bin.svg` (diap. 18), `dos_tonos_20.svg` y `dos_tonos_50.svg` (diap. 19: cada tono discontinuo, suma continua), `zero_padding.svg` (diap. 23), `estimar_tono.svg` (diap. 25), `resolucion_padding.svg` (diap. 26: 330 + 350 Hz con N = 512, L = 32 frente a L = 128). `aliasing_temporal.svg` se genera pero no se usa. |
+| `figs/*.svg` | Salidas de `make_figs.py`. Usadas: `dtft_vs_dft.svg` (diap. 5), `ejemplo1_senal.svg` (diap. 12), `ejemplo1_N8/N5/N4/N3.svg` (diap. 13, una columna por N, aparecen una a una), `ventana_rect.svg` (diap. 16), `rayleigh.svg` (diap. 17), `fuga_bin.svg` (diap. 18), `dos_tonos_20.svg` y `dos_tonos_50.svg` (diap. 19: cada tono discontinuo, suma continua), `zp_longitudes.svg` (diap. 20: {1,2,3,2,1} con N = 5 y N = 10; k pares = muestras de N = 5, k impares nuevas), `zero_padding.svg` (diap. 23), `estimar_tono.svg` (diap. 25), `resolucion_padding.svg` (diap. 26: 330 + 350 Hz con N = 512, L = 32 frente a L = 128). `aliasing_temporal.svg` se genera pero no se usa. |
 | `manim/scenes.py` | Escenas `SamplingGrid` (diap. 6), `TemporalAliasing` (diap. 11), `ZeroPadding` (diap. 22). |
 | `media/*.mp4` | Videos copiados desde la salida de manim. Los archivos intermedios de manim (subcarpetas de `media/`) se pueden borrar. |
 | `guia/` | Guía en PDF para quien expone (`guia_expositor.tex` → `guia_expositor.pdf`, 27 páginas): teoría desde cero, guion de las 29 diapositivas y ejemplos/ejercicios resueltos. Figuras para papel (fondo blanco) en `guia/figs/*.pdf`, generadas por `guia/figs_guia.py`. Si cambian diapositivas o números, actualizar también la guía. |
@@ -91,7 +91,7 @@ desde el 2-dic-2026:
 Ejecutar desde `C:\Users\fidel\Documents\Señales y Sistemas Practicas\Presentaciones\Muestreo-frecuencia`.
 
 ```powershell
-# Figuras estáticas y comprobaciones numéricas (diap. 12, 13, 16–19, 24, 25 y 26)
+# Figuras estáticas y comprobaciones numéricas (diap. 12, 13, 16–20, 24, 25 y 26)
 python figs\make_figs.py
 
 # Videos de manim, calidad final 1080p60 (ffmpeg debe estar en PATH)

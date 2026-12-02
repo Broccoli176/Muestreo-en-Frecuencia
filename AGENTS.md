@@ -36,6 +36,11 @@ Las preguntas de la diap. 4 se responden en la 10 y la 12 (pregunta 1), 14–24 
 
 - **Frecuencia siempre en Hz** con \(f_s\). El eje horizontal es \(f\,[\text{Hz}]\).
   ω = 2πf/f_s aparece solo como equivalencia (diap. 3 y 28).
+- **L y N:** \(L\) es la longitud de \(x[n]\) (\(n = 0,\dots,L-1\)); \(N\) es el número de muestras de \(X(f)\)
+  y la longitud de la IDFT (\(k = 0,\dots,N-1\)). Las muestras se escriben siempre \(X[k]\) (no \(X_N[k]\)).
+  \(x_N[n]\) es la IDFT de N puntos (señal repetida cada N); con \(N \ge L\) un periodo es x[n] seguida de ceros, por eso
+  el zero-padding (diap. 19) usa el mismo símbolo. Un subíndice numérico en x (x_4, x_3) indica N, nunca una longitud.
+  Solo en la diap. 15 (y en la sección 5.2 de la guía) x[n] es la señal completa y \(x_L\), \(X_L\) lo observado; en el resto x[n] ya son las L muestras.
 - Notación: \(f_k = k f_s/N\), \(\Delta f = f_s/N\), \(N \ge L\), resolución ≈ \(f_s/L\).
   **\(\Delta f\) es siempre el espaciado de la rejilla.** La separación entre dos tonos es
   \(\Delta = f_2 - f_1\) (como en la demo). No usar \(\Delta f\) para la separación.
@@ -106,5 +111,5 @@ Verificar fórmulas LaTeX sin navegador: extraer los bloques `\[...\]` y `\(...\
 
 ## Estado de verificación
 
-- Ya verificado: los números de los ejemplos (`make_figs.py`), las 235 fórmulas con KaTeX (las entidades `&lt;`/`&gt;` de la diap. 7 hay que decodificarlas antes), las referencias locales de `index.html`, la sintaxis de `demo.js`, fotogramas de los videos y capturas de Chrome headless a 1280×720 con `?fragments=false` (nada se corta). Las diap. 12 y 24 (ejemplos añadidos el 25-nov-2026) se capturaron aparte; el resto no cambió de aspecto.
+- Ya verificado: los números de los ejemplos (`make_figs.py`), las 238 fórmulas con KaTeX (las entidades `&lt;`/`&gt;` de la diap. 7 hay que decodificarlas antes), las referencias locales de `index.html`, la sintaxis de `demo.js`, fotogramas de los videos y capturas de Chrome headless a 1280×720 con `?fragments=false` (nada se corta). Las diap. 12 y 24 (ejemplos añadidos el 25-nov-2026) se capturaron aparte; el resto no cambió de aspecto.
 - **No verificado:** la demo interactiva en uso (sliders), la reproducción de los videos dentro de Reveal y el zoom de la ventana del navegador.

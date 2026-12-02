@@ -201,9 +201,9 @@ vueltas completas en cada muestra:
   = \cos\!\left(2\pi\,\tfrac{300\,n}{1000}\right).
 \]
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{muestreo_tiempo.pdf}
+  \includegraphics[width=0.75\textwidth]{muestreo_tiempo.pdf}
   \caption{Un coseno de $300\ \text{Hz}$ muestreado a $f_s = 1000\ \text{Hz}$. El coseno de
   $1300\ \text{Hz}$ (gris) pasa por las mismas muestras: tras muestrear no se pueden
   distinguir.}
@@ -265,7 +265,7 @@ flechas apuntan en la misma dirección y se suman; si no, quedan repartidas de f
 simétrica alrededor del círculo y se cancelan. Esta identidad es la que demuestra la
 dualidad de la sección~\ref{sec:dualidad}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.72\textwidth]{flechas.pdf}
   \caption{Las flechas $e^{j2\pi km/N}$ para $N = 8$. Con $m = 0$ (o cualquier múltiplo de
@@ -315,6 +315,7 @@ suman: $|X(f)|$ sale grande. Si no la contiene, los términos apuntan en direcci
 y se cancelan: $|X(f)|$ sale pequeño. $|X(f)|$ dice \emph{cuánto} hay de cada frecuencia, y
 la fase de $X(f)$ dice \emph{cómo está desplazada}.
 
+\needspace{6\baselineskip}
 \textbf{Tres propiedades.}
 \begin{enumerate}
   \item \textbf{Es periódica en $f$ con periodo $f_s$}: $X(f + f_s) = X(f)$, porque
@@ -328,17 +329,17 @@ En los libros suele aparecer con la frecuencia angular $\omega = 2\pi f/f_s$ (en
 muestra). En la presentación usamos siempre $f$ en Hz y $\omega$ solo como equivalencia.
 
 \begin{ejemplo}{Ejemplo: DTFT de $\{1,1,1\}$ y de $\{1,2,3,2,1\}$}
-Llamemos $\theta = 2\pi f/f_s$. Para $\{1, 1, 1\}$:
+Llamemos $\theta = 2\pi f/f_s$ y $g = \{1, 1, 1\}$. Su DTFT es
 \[
-  X_3(f) = 1 + e^{-j\theta} + e^{-j2\theta}
+  G(f) = 1 + e^{-j\theta} + e^{-j2\theta}
          = e^{-j\theta}\left(e^{j\theta} + 1 + e^{-j\theta}\right)
          = e^{-j\theta}\,\bigl(1 + 2\cos\theta\bigr).
 \]
 Vale cero cuando $\cos\theta = -\tfrac12$, es decir, en $f = f_s/3$ (y en $2f_s/3$).
 
-Como $\{1,2,3,2,1\} = \{1,1,1\} * \{1,1,1\}$ y la convolución se convierte en producto,
+Como $x = \{1,2,3,2,1\} = g * g$ y la convolución se convierte en producto,
 \[
-  X(f) = X_3(f)^2 = e^{-j4\pi f/f_s}\,\bigl[1 + 2\cos(2\pi f/f_s)\bigr]^2 .
+  X(f) = G(f)^2 = e^{-j4\pi f/f_s}\,\bigl[1 + 2\cos(2\pi f/f_s)\bigr]^2 .
 \]
 Comprobación: $X(0) = 3^2 = 9 = 1 + 2 + 3 + 2 + 1$. Esta es la fórmula de la
 diapositiva~12, con ceros dobles en $f_s/3$ y $2f_s/3$.
@@ -427,6 +428,7 @@ obtenemos $x[n]$, sino la señal \textbf{repetida cada $N$ muestras y sumada}:
 Es la \textbf{dualidad} del muestreo. Al muestrear en el tiempo, el espectro se repite cada
 $f_s$ (sección 1.2). Al muestrear en frecuencia, la señal se repite cada $N$ muestras.
 
+\needspace{14\baselineskip}
 \subsection{La deducción, paso a paso}
 \diap{9}
 
@@ -559,6 +561,12 @@ convolución coloca una copia de $W(f)$ en cada impulso:
 \textbf{Cada tono se convierte en una copia de $W(f)$ centrada en su frecuencia.} Por tanto,
 la forma del espectro que vemos la fija la ventana, es decir $L$, y no $N$.
 
+\begin{cuidado}[Notación]
+Solo en esta sección, $x[n]$ es la señal completa (sin límite de duración) y $X(f)$ su espectro
+ideal; lo que observamos son las $L$ muestras $x_L[n]$, con espectro $X_L(f)$. En el resto de
+la guía, $x[n]$ ya son esas $L$ muestras y $X(f)$ es la curva que vemos, es decir, $X_L(f)$.
+\end{cuidado}
+
 \subsection{La ventana rectangular y el criterio de Rayleigh}
 \diap{16}
 
@@ -580,10 +588,10 @@ se usa $e^{ja} - e^{-ja} = 2j\sin a$.) Su magnitud es el \textbf{núcleo de Diri
         $m = \pm1, \pm2, \dots$ Los \textbf{primeros nulos} están en $\pm f_s/L$, así que el
         \textbf{lóbulo principal} mide $2f_s/L$ de nulo a nulo.
   \item Entre nulos hay \textbf{lóbulos laterales}; el primero está unos $13\ \text{dB}$ por
-        debajo del principal.
+        debajo del principal (figura~\ref{fig:dirichlet}).
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.88\textwidth]{dirichlet.pdf}
   \caption{Espectro de la ventana rectangular con $L = 32$ y $f_s = 1000\ \text{Hz}$, en dB.}
@@ -600,7 +608,7 @@ el valle aparece ya desde $\Delta \approx 25\ \text{Hz}$.
 $50\ \text{Hz}$ de distancia (figura~\ref{fig:dostonos}). Está resuelto en la Parte III
 (ejemplo B).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.88\textwidth]{dos_tonos.pdf}
   \caption{Dos tonos con $L = 32$. Con $\Delta = 20\ \text{Hz} < f_s/L$ se funden en un pico;
@@ -626,9 +634,9 @@ estando en la curva $X(f)$, pero la rejilla no la ve. Ejemplo: $f_0 = 250\ \text
 \textbf{Tono a medio bin.} Si $f_0 = 8{,}5\,f_s/N = 265{,}625\ \text{Hz}$, las muestras ya no
 caen en los nulos: la fuga aparece en todos los bins y, además, el pico de la DFT baja a
 $0{,}64$ de su valor real, es decir $-3{,}9\ \text{dB}$. Esta pérdida se llama
-\textbf{scalloping} (o efecto «valla»).
+\textbf{scalloping} (o efecto «valla»). La figura~\ref{fig:fuga} muestra los dos casos.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth]{fuga_bin.pdf}
   \caption{Un tono con $N = L = 32$. Arriba, en un bin: una sola raya. Abajo, a medio bin: la
@@ -655,8 +663,10 @@ Hacer \textbf{zero-padding} es añadir $N - L$ ceros al final de la señal antes
   \qquad N \ge L .
 \]
 Los ceros no aportan nada a la suma de la DTFT, así que \textbf{la señal y su DTFT no
-cambian}. Lo único que cambia es la rejilla donde se muestrea: $X_N[k] = X(k\,f_s/N)$, con un
+cambian}. Lo único que cambia es la rejilla donde se muestrea: $X[k] = X(k\,f_s/N)$, con un
 espaciado $\Delta f = f_s/N$ más fino. Y como $N \ge L$, nunca hay aliasing temporal.
+Por eso $x_N[n]$ es el mismo símbolo de la sección~\ref{sec:dualidad}: con $N \ge L$ las
+réplicas no se solapan, y un periodo de la señal repetida es justo $x[n]$ seguida de ceros.
 
 \subsection{Interpolación espectral}
 \diap{20}
@@ -681,8 +691,8 @@ en todos los casos (figura~\ref{fig:zp}).
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.86\textwidth]{zero_padding.pdf}
-  \caption{Zero-padding con $L = 32$ fijo: la curva (DTFT) es idéntica; solo cambia cuántas
-  muestras vemos de ella. Con $N = L$, las muestras no dejan ver el valle entre los dos
+  \caption{Zero-padding con $L = 32$ fijo y $N = L$, $2L$, $4L$ y $16L$: la curva (DTFT) es
+  idéntica; solo cambia cuántas muestras vemos de ella. Con $N = L$, las muestras no dejan ver el valle entre los dos
   tonos, aunque está en la curva.}
   \label{fig:zp}
 \end{figure}
@@ -728,7 +738,8 @@ o \textbf{elegir otra ventana}. La ventana de Hann
   w[n] = 0{,}5 - 0{,}5\cos\!\left(\frac{2\pi n}{L-1}\right), \quad 0 \le n \le L-1,
 \]
 baja suavemente a cero en los bordes. Eso reduce mucho los lóbulos laterales (menos fuga),
-a cambio de un lóbulo principal el doble de ancho (menos resolución).
+a cambio de un lóbulo principal el doble de ancho (menos resolución), como se ve en la
+figura~\ref{fig:ventanas}.
 
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
@@ -1006,11 +1017,14 @@ separación entre tonos.
 \begin{guion}{15}{Observar $L$ muestras es enventanar}{1,5 min}
 \pantalla Definición de la ventana, la convolución en frecuencia y tres puntos.
 
-\decir «Solo vemos un tramo de la señal: es como multiplicarla por una ventana que vale $1$
+\decir «Solo vemos un tramo de la señal completa: es como multiplicarla por una ventana que vale $1$
 en las $L$ muestras y $0$ fuera.» \clic\ «Producto en el tiempo es convolución en
 frecuencia.» \clic\ «Entonces, cada tono se convierte en una copia del espectro de la
 ventana, centrada en su frecuencia.» \clic\ «Por eso la forma de lo que vemos la decide la
 ventana, es decir $L$, y no $N$.»
+
+\hacer Aclara la notación: solo aquí $x[n]$ es la señal completa; en el resto del tema
+$x[n]$ ya son las $L$ muestras observadas.
 
 \pasar «¿Cómo es ese espectro de la ventana?»
 \end{guion}
@@ -1063,12 +1077,13 @@ su imagen negativa coinciden, lo que duplica el pico y confunde el ejemplo.
 
 % ---- 19 ----
 \begin{guion}{19}{Zero-padding}{1 min}
-\pantalla La definición y tres puntos.
+\pantalla La definición y cuatro puntos.
 
 \decir «Zero-padding es añadir ceros al final de la señal antes de la FFT.» \clic\ «Se
 añaden $N - L$ ceros.» \clic\ «La señal y su DTFT no cambian: los ceros no suman nada.»
 \clic\ «Solo cambia la rejilla donde muestreamos: más fina. No es un cambio de la señal, es
-un cambio de cómo la miramos.»
+un cambio de cómo la miramos.» \clic\ «Fíjense que es la misma $x_N[n]$ de la diapositiva
+10: con $N \ge L$, un periodo de la señal repetida es la señal seguida de ceros.»
 
 \pasar «Con $N \ge L$, de hecho, podemos reconstruir la curva entera.»
 \end{guion}
@@ -1271,6 +1286,7 @@ $\{2,2,3,2\}$ comparten $X[k] = \{9,-1,1,-1\}$. Con $N = 3$ la rejilla cae en lo
 $X(f)$ y la señal es indistinguible de una constante. Con $N \ge L$ no hay ambigüedad.
 \end{idea}
 
+\needspace{16\baselineskip}
 \subsection*{Ejemplo B (diapositiva 18): dos tonos con $L = 32$}
 
 Señal: $x[n] = \cos(2\pi\cdot 300\,n/f_s) + \cos(2\pi f_2\,n/f_s)$, $n = 0,\dots,31$,
@@ -1292,7 +1308,7 @@ Los valores se midieron sobre la DTFT (FFT de 4096 puntos), normalizada a su má
 \subsection*{Ejemplo C (diapositiva 24): leer la frecuencia de un tono de 330 Hz}
 
 Señal: $x[n] = \cos(2\pi\cdot 330\,n/f_s)$, $L = 32$, $f_s = 1000\ \text{Hz}$, ventana
-rectangular. Buscamos el bin con mayor $|X[k]|$.
+rectangular. Buscamos el bin con mayor $|X[k]|$ (figura~\ref{fig:tono}).
 
 \begin{enumerate}
   \item \textbf{$N = 32$.} $\Delta f = 31{,}25\ \text{Hz}$. El tono está en
@@ -1317,9 +1333,9 @@ rectangular. Buscamos el bin con mayor $|X[k]|$.
         un solo máximo.
 \end{enumerate}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.86\textwidth]{estimar_tono.pdf}
+  \includegraphics[width=0.66\textwidth]{estimar_tono.pdf}
   \caption{Tono de $330\ \text{Hz}$ (línea discontinua) con $L = 32$. El círculo azul marca
   el máximo de las muestras: con $N = 32$ cae en $343{,}75\ \text{Hz}$ y con $N = 512$ en
   $330{,}08\ \text{Hz}$. La curva es la misma.}
@@ -1353,6 +1369,7 @@ $\Delta f = f_s/N \le 1 \Rightarrow N \ge f_s/1\ \text{Hz} = 8000$. Si queremos 
 radix-2, usamos $N = 8192$ ($\Delta f = 0{,}977\ \text{Hz}$). Ojo: esto solo afina la
 rejilla; la resolución depende de $L$.
 
+\needspace{14\baselineskip}
 \subsection*{Ejercicio 3}
 \emph{Dos tonos a $1000$ y $1040\ \text{Hz}$ con $L = 64$ y $f_s = 8000\ \text{Hz}$. ¿Se
 resuelven? ¿Ayuda un zero-padding a $N = 4096$?}

@@ -204,14 +204,14 @@
   <!-- 15. Enventanado -->
   <section>
     <h2>Observar \(L\) muestras es enventanar</h2>
-    <p>Solo vemos un tramo: \(x_L[n] = x[n]\,w[n]\), con \(w[n] = 1\) para \(0 \le n \le L-1\) y \(0\) fuera (ventana rectangular).</p>
+    <p>De la señal completa \(x[n]\) solo vemos un tramo: \(x_L[n] = x[n]\,w[n]\), con \(w[n] = 1\) para \(0 \le n \le L-1\) y \(0\) fuera (ventana rectangular).</p>
     <div class="formula">\[ X_L(f) = \frac{1}{f_s}\int_{-f_s/2}^{f_s/2} X(\nu)\,W(f-\nu)\,d\nu \]</div>
     <ul>
       <li class="fragment">Producto en el tiempo ⇒ convolución (periódica) en frecuencia</li>
       <li class="fragment">Un tono \(\cos(2\pi f_1 n/f_s)\) da \(X_L(f) = \tfrac12\big[W(f-f_1) + W(f+f_1)\big]\): <strong>cada tono se convierte en una copia de \(W(f)\)</strong> centrada en su frecuencia</li>
       <li class="fragment">La forma del espectro observado la fija la ventana (es decir, \(L\)), no \(N\)</li>
     </ul>
-    <aside class="notes">Este es el paso que explica por qué la resolución depende de L: el espectro que vemos es el verdadero convolucionado con W(f). El zero-padding no cambia w[n], así que no cambia esta forma.</aside>
+    <aside class="notes">Este es el paso que explica por qué la resolución depende de L: el espectro que vemos es el verdadero convolucionado con W(f). El zero-padding no cambia w[n], así que no cambia esta forma. Notación: solo en esta diapositiva x[n] es la señal completa (sin límite de duración) y X(f) su espectro ideal. En el resto, x[n] ya son las L muestras observadas y X(f) es la curva que vemos, es decir, x_L y X_L.</aside>
   </section>
 
   <!-- 16. Ventana rectangular -->
@@ -270,9 +270,10 @@
     <ul>
       <li class="fragment">Se añaden \(N - L\) ceros al final de la señal</li>
       <li class="fragment">La señal y su DTFT <strong>no cambian</strong></li>
-      <li class="fragment">Solo cambia la rejilla donde se muestrea: \(X_N[k] = X(k f_s / N)\)</li>
+      <li class="fragment">Solo cambia la rejilla donde se muestrea: \(X[k] = X(k f_s / N)\)</li>
+      <li class="fragment">Es la \(x_N[n]\) de la diapositiva 10: con \(N \ge L\), un periodo de la señal repetida</li>
     </ul>
-    <aside class="notes">Subrayar: el zero-padding no es un cambio de la señal, es un cambio del muestreo de la DTFT.</aside>
+    <aside class="notes">Subrayar: el zero-padding no es un cambio de la señal, es un cambio del muestreo de la DTFT. Es el mismo símbolo x_N[n] de las diapositivas 8 a 10: con N ≥ L las réplicas no se solapan, y un periodo de la señal repetida es justo x[n] seguida de N − L ceros.</aside>
   </section>
 
   <!-- 20. Interpolación espectral -->

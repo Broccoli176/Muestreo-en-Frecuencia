@@ -116,11 +116,11 @@ def fig_periodizacion():
     N = 4
     fig, axes = plt.subplots(2, 1, figsize=(6.4, 3.8), sharex=True)
     ax = axes[0]
-    for r, col, lab in ((-1, C_GRIS, "réplica desplazada $-N$"), (1, C_GRIS, "réplica desplazada $+N$"),
+    for r, col, lab in ((-1, C_GRIS, r"réplicas desplazadas $\pm N$"), (1, C_GRIS, None),
                         (0, C_CURVA, r"$x[n]$")):
         nn = np.arange(5) + r * N
         ax.stem(nn + (0.12 * r), x, linefmt=col, markerfmt="o", basefmt=" ",
-                label=lab if r != 1 else None)
+                label=lab)
     ax.axvspan(-0.5, N - 0.5, color=C_MUESTRA, alpha=0.08)
     ax.set_title(r"$x[n]$ y sus réplicas cada $N = 4$ (la franja es un periodo, $0 \leq n \leq 3$)", fontsize=9)
     ax.legend(loc="upper center", ncol=3, fontsize=8)
@@ -201,7 +201,7 @@ def fig_fuga_bin():
         ax.set_title(tit, fontsize=9)
         ax.set_ylabel("|X| (norm.)")
         ax.set_ylim(0, 1.15)
-    axes[1].annotate("pico de la DFT: −3,9 dB", xy=(265.625, 0.64), xytext=(340, 0.85), fontsize=8,
+    axes[1].annotate("pico de la DFT: −3,9 dB", xy=(281.25, 0.635), xytext=(340, 0.85), fontsize=8,
                      arrowprops=dict(arrowstyle="->", lw=0.8))
     axes[1].set_xlabel("f [Hz]")
     axes[1].set_xlim(0, FS / 2)
@@ -209,24 +209,26 @@ def fig_fuga_bin():
 
 
 def fig_zero_padding():
-    """Sección 8 (diap. 19-22): N = L, 4L, 16L sobre la misma DTFT (300 + 350 Hz)."""
+    """Sección 8 (diap. 21-22): N = L, 2L, 4L, 16L sobre la misma DTFT (300 + 350 Hz)."""
     n = np.arange(L)
     x = np.cos(2 * np.pi * 300 * n / FS) + np.cos(2 * np.pi * 350 * n / FS)
     f = np.linspace(0, 500, 3000)
     Xc = np.abs(dtft(x, f))
     escala = Xc.max()
-    fig, axes = plt.subplots(3, 1, figsize=(6.4, 5.6), sharex=True, sharey=True)
-    for ax, mult in zip(axes, (1, 4, 16)):
+    fig, axes = plt.subplots(2, 2, figsize=(6.4, 4.4), sharex=True, sharey=True)
+    for ax, mult in zip(axes.ravel(), (1, 2, 4, 16)):
         N = mult * L
         fk = np.arange(N // 2 + 1) * FS / N
         Xk = np.abs(np.fft.fft(x, N))[: N // 2 + 1] / escala
-        ax.plot(f, Xc / escala, color=C_CURVA, lw=1.0)
-        ax.plot(fk, Xk, "o", color=C_MUESTRA, ms=3 if mult > 1 else 4)
+        ax.plot(fk, Xk, "o", color=C_MUESTRA, ms={1: 4, 2: 3, 4: 2.5, 16: 1.6}[mult], zorder=2)
+        ax.plot(f, Xc / escala, color=C_CURVA, lw=0.9, zorder=3)
         nombre = "L" if mult == 1 else f"{mult}L"
-        ax.set_title(f"N = {nombre} = {N}:  $\\Delta f = f_s/N$ = {coma(FS / N)} Hz", fontsize=9)
+        ax.set_title(rf"N = {nombre} = {N}:  $\Delta f$ = {coma(FS / N)} Hz", fontsize=9)
+    for ax in axes[:, 0]:
         ax.set_ylabel("|X|")
-    axes[-1].set_xlabel("f [Hz]")
-    axes[-1].set_xlim(0, 500)
+    for ax in axes[-1]:
+        ax.set_xlabel("f [Hz]")
+    axes[-1, -1].set_xlim(0, 500)
     guardar(fig, "zero_padding.pdf")
 
 
